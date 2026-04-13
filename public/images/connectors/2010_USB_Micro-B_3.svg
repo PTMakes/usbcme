@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="700" height="300" version="1.1" viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg">
+ <path d="m66.313 141.39c-2.553-2.951-4.0848-7.0566-4.0848-11.547v-44.393c0-3.4642 2.2466-6.2868 5.0039-6.2868h565.28c6.842 0 12.357 6.9283 12.357 15.525v66.332c0 8.5962-5.5145 15.525-12.357 15.525h-190.9c-6.842 0-12.695-6.9349-12.357-15.525v-39.118h-26.01v8.0685c0 4.3623-1.4297 8.5962-4.0848 11.547l-34.717 30.921c-2.2466 2.566-5.2081 4.1057-8.3738 4.1057h-248.61c-3.0636 0-6.0251-1.4113-8.3738-4.1057z" style="fill:#E6E6E6;stroke:#000000;stroke-width:2;stroke-linejoin:round"/>
+ <path d="m66.313 141.39c-2.553-2.951-4.0848-7.0566-4.0848-11.547v-44.393c0-3.4642 2.2466-6.2868 5.0039-6.2868h565.28c6.842 0 12.357 6.9283 12.357 15.525v66.332c0 8.5962-5.5145 15.525-12.357 15.525h-190.9c-6.842 0-12.695-6.9349-12.357-15.525v-39.118h-26.01v8.0685c0 4.3623-1.4297 8.5962-4.0848 11.547l-34.717 30.921c-2.2466 2.566-5.2081 4.1057-8.3738 4.1057h-248.61c-3.0636 0-6.0251-1.4113-8.3738-4.1057z" style="fill:none;stroke:#000000;stroke-width:8;stroke-linejoin:round"/>
+ <rect transform="scale(-1,1)" x="-627.38" y="95.6" width="165.17" height="33" style="fill:#B3B3B3;stroke:#000000;stroke-width:2;stroke-linejoin:round"/>
+ <rect transform="scale(-1,1)" x="-311.3" y="95.8" width="168" height="33" style="fill:#B3B3B3;stroke:#000000;stroke-width:2;stroke-linejoin:round"/>
+  <rect transform="scale(-1,1)" x="-236.8" y="120.3" width="19" height="9" style="fill:#FFFF00;stroke:#000000;stroke-linejoin:round"/>
+  <rect transform="scale(-1,1)" x="-267.4" y="120.3" width="19" height="9" style="fill:#FFFF00;stroke:#000000;stroke-linejoin:round"/>
+  <rect transform="scale(-1,1)" x="-298" y="120.3" width="19" height="9" style="fill:#FFFF00;stroke:#000000;stroke-linejoin:round"/>
+  <rect transform="scale(-1,1)" x="-206.2" y="120.3" width="19" height="9" style="fill:#FFFF00;stroke:#000000;stroke-linejoin:round"/>
+  <rect transform="scale(-1,1)" x="-175.6" y="120.3" width="19" height="9" style="fill:#FFFF00;stroke:#000000;stroke-linejoin:round"/>
+  <rect transform="scale(-1,1)" x="-555.3" y="120.1" width="19" height="9" style="fill:#FFFF00;stroke:#000000;stroke-linejoin:round"/>
+  <rect transform="scale(-1,1)" x="-585.9" y="120.1" width="19" height="9" style="fill:#FFFF00;stroke:#000000;stroke-linejoin:round"/>
+  <rect transform="scale(-1,1)" x="-616.5" y="120.1" width="19" height="9" style="fill:#FFFF00;stroke:#000000;stroke-linejoin:round"/>
+  <rect transform="scale(-1,1)" x="-524.7" y="120.1" width="19" height="9" style="fill:#FFFF00;stroke:#000000;stroke-linejoin:round"/>
+  <rect transform="scale(-1,1)" x="-494.1" y="120.1" width="19" height="9" style="fill:#FFFF00;stroke:#000000;stroke-linejoin:round"/>
+ <text x="149.51804" y="64.151077" style="font-family:Liberation Sans, Arial, sans-serif;font-size:48px">1</text>
+ <text x="180.51804" y="64.151077" style="font-family:Liberation Sans, Arial, sans-serif;font-size:48px">2</text>
+ <text x="210.51804" y="64.151077" style="font-family:Liberation Sans, Arial, sans-serif;font-size:48px">3</text>
+ <text x="241.51804" y="64.151077" style="font-family:Liberation Sans, Arial, sans-serif;font-size:48px">4</text>
+ <text x="272.51804" y="64.151077" style="font-family:Liberation Sans, Arial, sans-serif;font-size:48px">5</text>
+ <text x="468.07681" y="64.151077" style="font-family:Liberation Sans, Arial, sans-serif;font-size:48px">6</text>
+ <text x="499.23438" y="64.151077" style="font-family:Liberation Sans, Arial, sans-serif;font-size:48px">7</text>
+ <text x="530.67316" y="64.151077" style="font-family:Liberation Sans, Arial, sans-serif;font-size:48px">8</text>
+ <text x="562.07678" y="64.151077" style="font-family:Liberation Sans, Arial, sans-serif;font-size:48px">9</text>
+ <text x="593.07678" y="64.151077" style="font-family:Liberation Sans, Arial, sans-serif;font-size:48px">10</text>
+ <text x="77.121" y="259.99" style="font-family:Liberation Sans, Arial, sans-serif;font-size:60px">Micro-B SuperSpeed</text>
+</svg>

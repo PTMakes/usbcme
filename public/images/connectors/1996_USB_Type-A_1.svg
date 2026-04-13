@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="450" height="400" viewBox="0 0 450 400">
+<path 
+	d="M 392.3 164 H 57.8 c -6.3 0 -11.3 -5.1 -11.3 -11.3 V 63.3 C 46.5 57 51.6 52 57.8 52 h 334.4 c 6.3 0 11.3 5.1 11.3 11.3 v 89.3 C 403.6 158.9 398.5 164 392.3 164 z" style="fill: #E6E6E6;stroke: #000000;stroke-width:8"/>
+<path 
+	d="M 380 119 H 70 c -2.8 0 -5 -2.1 -5 -4.8 V 73.8 c 0 -2.7 2.2 -4.8 5 -4.8 h 310 c 2.8 0 5 2.1 5 4.8 v 40.5 C 385 116.9 382.8 119 380 119 z" style="fill: #ffffff;stroke: #000000;stroke-width:2"/>
+<rect x="85.8" y="113.3" width="35" height="13.5" style="fill: #FCEE21;stroke: #000000;stroke-width:2"/>
+<rect x="172.8" y="113.3" width="35" height="13.5" style="fill: #FCEE21;stroke: #000000;stroke-width:2"/>
+<rect x="242.1" y="113.3" width="35" height="13.5" style="fill: #FCEE21;stroke: #000000;stroke-width:2"/>
+<rect x="329.2" y="113.3" width="35" height="13.5" style="fill: #FCEE21;stroke: #000000;stroke-width:2"/>
+<text transform="matrix(1,0,0,1,128.4,276.2)" style="font-family:Liberation Sans, Arial, sans-serif;font-size:60px">Type-A</text>
+<text transform="matrix(1,0,0,1,116.4,350.2)" style="font-family:Liberation Sans, Arial, sans-serif;font-size:60px">1.0 - 1.1</text>
+<text transform="matrix(1,0,0,1,333.4,209.7)" style="font-family:Liberation Sans, Arial, sans-serif;font-size:48px">4</text>
+<text transform="matrix(1,0,0,1,246.3,209.7)" style="font-family:Liberation Sans, Arial, sans-serif;font-size:48px">3</text>
+<text transform="matrix(1,0,0,1,176.9,209.7)" style="font-family:Liberation Sans, Arial, sans-serif;font-size:48px">2</text>
+<text transform="matrix(1,0,0,1,90,209.7)" style="font-family:Liberation Sans, Arial, sans-serif;font-size:48px">1</text>
+</svg>

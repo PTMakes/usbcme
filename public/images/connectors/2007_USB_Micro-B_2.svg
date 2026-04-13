@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="450" height="300" version="1.1" viewBox="0 0 450 300" xml:space="preserve" xmlns="http://www.w3.org/2000/svg">
+ <path d="m64.469 79.164c-2.7573 0-5.0039 2.821-5.0039 6.2852v44.395c0 4.4904 1.531 8.5959 4.084 11.547l32.773 31.049c2.3487 2.6944 5.3094 4.1055 8.373 4.1055h240.61c3.0636 0 6.0244-1.4111 8.373-4.1055l32.773-31.049c2.553-2.951 4.084-7.0565 4.084-11.547v-44.395c0-3.4642-2.2466-6.2852-5.0039-6.2852h-160.53z" style="fill:#E6E6E6;stroke:#000000;stroke-width:2;stroke-linejoin:round"/>
+ <rect transform="scale(-1,1)" x="-309" y="95.8" width="168" height="33" style="fill:#B3B3B3;stroke:#000000;stroke-width:2;stroke-linejoin:round"/>
+ <rect transform="scale(-1,1)" x="-234.5" y="120.3" width="19" height="9" style="fill:#FFFF00;stroke:#000000;stroke-linejoin:round"/>
+ <rect transform="scale(-1,1)" x="-265.1" y="120.3" width="19" height="9" style="fill:#FFFF00;stroke:#000000;stroke-linejoin:round"/>
+ <rect transform="scale(-1,1)" x="-295.7" y="120.3" width="19" height="9" style="fill:#FFFF00;stroke:#000000;stroke-linejoin:round"/>
+ <rect transform="scale(-1,1)" x="-203.9" y="120.3" width="19" height="9" style="fill:#FFFF00;stroke:#000000;stroke-linejoin:round"/>
+ <rect transform="scale(-1,1)" x="-172.84" y="120.3" width="19" height="9" style="fill:#FFFF00;stroke:#000000;stroke-linejoin:round"/>
+ <text x="146.75436" y="64.151077" style="font-family:Liberation Sans, Arial, sans-serif;font-size:48px">1</text>
+ <text x="177.75436" y="64.151077" style="font-family:Liberation Sans, Arial, sans-serif;font-size:48px">2</text>
+ <text x="207.75436" y="64.151077" style="font-family:Liberation Sans, Arial, sans-serif;font-size:48px">3</text>
+ <text x="238.75436" y="64.151077" style="font-family:Liberation Sans, Arial, sans-serif;font-size:48px">4</text>
+ <text x="269.75436" y="64.151077" style="font-family:Liberation Sans, Arial, sans-serif;font-size:48px">5</text>
+ <text x="121.04004" y="259.98999" style="font-family:Liberation Sans, Arial, sans-serif;font-size:60px">Micro-B</text>
+ <path d="m64.469 79.164c-2.7573 0-5.0039 2.821-5.0039 6.2852v44.395c0 4.4904 1.531 8.5959 4.084 11.547l32.773 31.049c2.3487 2.6944 5.3094 4.1055 8.373 4.1055h240.61c3.0636 0 6.0244-1.4111 8.373-4.1055l32.773-31.049c2.553-2.951 4.084-7.0565 4.084-11.547v-44.395c0-3.4642-2.2466-6.2852-5.0039-6.2852h-160.53z" style="fill:none;stroke:#000000;stroke-width:8;stroke-linejoin:round"/>
+</svg>
