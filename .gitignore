@@ -17,6 +17,10 @@
 /.next/
 /out/
 
+# research
+/.USBResearch
+*.zip
+
 # production
 /build
 

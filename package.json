@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "generate-zip": "node scripts/generate-zip.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.8.0",
