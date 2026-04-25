@@ -12,6 +12,11 @@ export function maxDataSpecFor(conn: Connector): DataProtocol | undefined {
   return best;
 }
 
+/** Returns all DataProtocols that support this connector. */
+export function allDataSpecsFor(conn: Connector): DataProtocol[] {
+  return dataProtocols.filter((s) => s.compatibleConnectors.includes(conn));
+}
+
 /** Returns the highest-tier PowerProtocol (standard only) that supports this connector. */
 export function maxPdSpecFor(conn: Connector): PowerProtocol | undefined {
   let best: PowerProtocol | undefined;

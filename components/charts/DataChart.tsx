@@ -16,7 +16,7 @@ const DATA_COLUMNS = ['Year', 'Marketing', 'Protocol', 'Max Speed', 'Compatible 
 const ALT_COLUMNS = ['Year', 'Protocol', 'Max Speed', 'Differences From Standard'];
 
 function Divider() {
-  return <div className="h-px bg-white/7" />;
+  return <div className="h-px bg-divider" />;
 }
 
 interface ModalState {
@@ -38,15 +38,17 @@ function DataRow({
   spec,
   barRatio,
   onImageClick,
+  hiddenColumns,
 }: {
   spec: DataProtocol;
   barRatio: number;
   onImageClick: (m: ModalState) => void;
+  hiddenColumns: Set<number>;
 }) {
   return (
     <div className="flex items-start gap-4 py-2.5">
       {/* Year */}
-      <div className="w-[60px] shrink-0 text-data text-white/54">{spec.year}</div>
+      <div className="w-[60px] shrink-0 text-data text-subtitle">{spec.year}</div>
 
       {/* Marketing icon + name */}
       <div className="w-[220px] shrink-0 flex items-center gap-2">
@@ -60,31 +62,33 @@ function DataRow({
               sourceUrl: spec.marketingIconSource,
             })
           }
-          className="shrink-0 w-12 h-12 p-0.5 rounded-lg bg-[#D9DDEE] cursor-pointer hover:opacity-90"
+          className="shrink-0 w-12 h-12 p-0.5 rounded-lg bg-image-bg cursor-pointer hover:opacity-90"
         >
           <img src={spec.marketingIcon} alt={spec.marketingName} className="w-full h-full object-contain" />
         </button>
-        <span className="text-data font-semibold text-white">{spec.marketingName}</span>
+        <span className="text-data font-semibold text-main">{spec.marketingName}</span>
       </div>
 
       {/* Protocol + org */}
       <div className="flex-1 min-w-0">
-        <div className="text-sm font-semibold text-white whitespace-pre-line">{spec.protocol}</div>
-        <div className="text-xs text-white/38 mt-0.5">Org: {spec.organization}</div>
+        <div className="text-sm font-semibold text-main whitespace-pre-line">{spec.protocol}</div>
+        <div className="text-xs text-muted mt-0.5">Org: {spec.organization}</div>
       </div>
 
       {/* Speed + bar */}
       <div className="flex-1 min-w-0">
-        <div className="text-data text-white/70">{spec.maxDataSpeed}</div>
+        <div className="text-data text-soft">{spec.maxDataSpeed}</div>
         <div className="mt-1.5"><MiniBar ratio={barRatio} /></div>
       </div>
 
       {/* Connectors */}
-      <div className="flex-1 min-w-0 text-data text-white/54">
-        {spec.compatibleConnectors.length === 0
-          ? '—'
-          : spec.compatibleConnectors.map((c) => c.name).join(', ')}
-      </div>
+      {!hiddenColumns.has(4) && (
+        <div className="flex-1 min-w-0 text-data text-subtitle">
+          {spec.compatibleConnectors.length === 0
+            ? '—'
+            : spec.compatibleConnectors.map((c) => c.name).join(', ')}
+        </div>
+      )}
     </div>
   );
 }
@@ -94,6 +98,16 @@ export default function DataChart() {
   const { sort: propSort, onSort: onPropSort } = useSortableTable(0, true);
   const { sort: altSort, onSort: onAltSort } = useSortableTable(0, true);
   const [modal, setModal] = useState<ModalState | null>(null);
+  const [hiddenColumns, setHiddenColumns] = useState<Set<number>>(new Set([4]));
+
+  function toggleColumn(col: number) {
+    setHiddenColumns((prev) => {
+      const next = new Set(prev);
+      if (next.has(col)) next.delete(col);
+      else next.add(col);
+      return next;
+    });
+  }
 
   // Standard protocols
   const sorted = [...dataProtocols].sort((a, b) => {
@@ -150,11 +164,14 @@ export default function DataChart() {
           onSort={onSort}
           firstColWidth={60}
           fixedWidths={{ 1: 220 }}
+          hiddenColumns={hiddenColumns}
+          toggleableColumns={[4]}
+          onToggleColumn={toggleColumn}
         />
         <Divider />
         {sorted.map((s, i) => (
           <div key={s.protocol + s.year}>
-            <DataRow spec={s} barRatio={logMax > 0 ? stdLogSpeeds[i] / logMax : 0} onImageClick={setModal} />
+            <DataRow spec={s} barRatio={logMax > 0 ? stdLogSpeeds[i] / logMax : 0} onImageClick={setModal} hiddenColumns={hiddenColumns} />
             {i < sorted.length - 1 && <Divider />}
           </div>
         ))}
@@ -168,6 +185,9 @@ export default function DataChart() {
             onSort={onPropSort}
             firstColWidth={50}
             fixedWidths={{ 1: 200 }}
+            hiddenColumns={hiddenColumns}
+            toggleableColumns={[4]}
+            onToggleColumn={toggleColumn}
           />
           <Divider />
           {sortedProp.map((s, i) => {
@@ -175,7 +195,7 @@ export default function DataChart() {
             const logSpeed = speed > 0 ? Math.log(speed + 1) : 0;
             return (
               <div key={s.protocol + s.year}>
-                <DataRow spec={s} barRatio={logMax > 0 ? logSpeed / logMax : 0} onImageClick={setModal} />
+                <DataRow spec={s} barRatio={logMax > 0 ? logSpeed / logMax : 0} onImageClick={setModal} hiddenColumns={hiddenColumns} />
                 {i < sortedProp.length - 1 && <Divider />}
               </div>
             );

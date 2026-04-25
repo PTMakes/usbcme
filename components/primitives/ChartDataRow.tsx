@@ -27,17 +27,17 @@ export default function ChartDataRow({
   return (
     <div className="flex items-start gap-4 py-2.5">
       {/* Year */}
-      <div className="w-[60px] shrink-0 text-data text-white/54">{year}</div>
+      <div className="w-[60px] shrink-0 text-data text-subtitle">{year}</div>
 
       {/* Name + subtitle */}
       <div className="shrink-0" style={{ width: nameColWidth }}>
-        <div className="text-sm font-semibold text-white whitespace-pre-line">{name}</div>
-        {subtitle && <div className="text-xs text-white/38 mt-0.5">{subtitle}</div>}
+        <div className="text-sm font-semibold text-main whitespace-pre-line">{name}</div>
+        {subtitle && <div className="text-xs text-muted mt-0.5">{subtitle}</div>}
       </div>
 
       {/* Value + bar */}
       <div className="flex-1 min-w-0">
-        <div className="text-data text-white/70">{valueText}</div>
+        <div className="text-data text-soft">{valueText}</div>
         <div className="mt-1.5">
           <MiniBar ratio={barRatio} />
         </div>
@@ -45,7 +45,7 @@ export default function ChartDataRow({
 
       {/* Extra text */}
       {extraText !== undefined && (
-        <div className="flex-1 min-w-0 text-data text-white/54 whitespace-pre-line">{extraText}</div>
+        <div className="flex-1 min-w-0 text-data text-subtitle whitespace-pre-line">{extraText}</div>
       )}
 
       {col4 && <div className="flex-1 min-w-0">{col4}</div>}

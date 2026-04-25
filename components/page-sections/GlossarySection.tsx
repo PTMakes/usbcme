@@ -29,10 +29,10 @@ export default function GlossarySection() {
           <div className="w-[120px] shrink-0 text-data font-bold text-accent font-mono">
             {e.abbrev}
           </div>
-          <div className="flex-[2] min-w-0 text-data font-semibold text-white">
+          <div className="flex-[2] min-w-0 text-data font-semibold text-main">
             {e.full}
           </div>
-          <div className="flex-[3] min-w-0 text-data text-white/54 leading-[1.4]">
+          <div className="flex-[3] min-w-0 text-data text-subtitle leading-[1.4]">
             {e.description}
           </div>
         </div>

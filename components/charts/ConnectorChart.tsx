@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { connectors, proprietaryConnectors } from '@/data/connectors';
 import type { Connector } from '@/data/types';
-import { maxDataSpecFor, allPdSpecsFor } from '@/lib/lookups';
+import { maxDataSpecFor, allDataSpecsFor, allPdSpecsFor } from '@/lib/lookups';
 import { parseSpeedGbps, parseMaxVoltage, parseAmperage } from '@/lib/parsers';
 import { useSortableTable } from '@/lib/sort';
 import HeaderRow from '@/components/primitives/HeaderRow';
@@ -30,6 +30,7 @@ interface RowData {
 
 function buildRows(source: Connector[], sortCol: number, ascending: boolean): RowData[] {
   const items: RowData[] = source.map((s) => {
+    const allDataSpecs = allDataSpecsFor(s);
     const maxData = maxDataSpecFor(s);
     const pdSpecs = allPdSpecsFor(s);
     const maxPd = pdSpecs.length > 0 ? pdSpecs[pdSpecs.length - 1] : null;
@@ -40,7 +41,7 @@ function buildRows(source: Connector[], sortCol: number, ascending: boolean): Ro
 
     return {
       spec: s,
-      dataProtocol: maxData?.protocol ?? '—',
+      dataProtocol: allDataSpecs.length === 0 ? '—' : allDataSpecs.map((d) => d.protocol).join(', '),
       dataSpeed: maxData?.maxDataSpeed ?? '—',
       dataSpeedGbps: speedGbps,
       pdProtocols: pdSpecs.length === 0 ? '—' : pdSpecs.map((p) => p.protocol).join(', '),
@@ -68,7 +69,7 @@ function buildRows(source: Connector[], sortCol: number, ascending: boolean): Ro
 }
 
 function Divider() {
-  return <div className="h-px bg-white/7" />;
+  return <div className="h-px bg-divider" />;
 }
 
 interface ConnectorRowProps {
@@ -81,29 +82,29 @@ function ConnectorRow({ data, hiddenColumns, onImageClick }: ConnectorRowProps) 
   const { spec } = data;
 
   const colContent: [number, React.ReactNode][] = [
-    [0, <div key={0} className="w-[60px] shrink-0 text-data text-white/54">{spec.yearCreated}</div>],
+    [0, <div key={0} className="w-[60px] shrink-0 text-data text-subtitle">{spec.yearCreated}</div>],
     [1, (
       <div key={1} className="w-[240px] shrink-0 flex items-center gap-2.5">
         {spec.imagePath && (
           <button
             onClick={() => onImageClick(spec)}
-            className="shrink-0 w-12 h-12 p-0.5 rounded-lg bg-[#D9DDEE] cursor-pointer hover:opacity-90"
+            className="shrink-0 w-12 h-12 p-0.5 rounded-lg bg-image-bg cursor-pointer hover:opacity-90"
           >
             <img src={spec.imagePath} alt={spec.name} className="w-full h-full object-contain" />
           </button>
         )}
-        <span className="text-sm font-semibold text-white">{spec.name}</span>
+        <span className="text-sm font-semibold text-main">{spec.name}</span>
       </div>
     )],
-    [2, <div key={2} className="flex-1 min-w-0 text-data text-white/70 whitespace-pre-line">{data.dataProtocol}</div>],
+    [2, <div key={2} className="flex-1 min-w-0 text-data text-soft whitespace-pre-line">{data.dataProtocol}</div>],
     [3, (
       <div key={3} className="flex-1 min-w-0">
-        <div className="text-data text-white/70">{data.dataSpeed}</div>
+        <div className="text-data text-soft">{data.dataSpeed}</div>
         <div className="mt-1.5"><MiniBar ratio={data.dataBarRatio} /></div>
       </div>
     )],
-    [4, <div key={4} className="flex-1 min-w-0 text-data text-white/70">{data.pdProtocols}</div>],
-    [5, <div key={5} className="flex-1 min-w-0 text-data text-white/70">{data.pdPower}</div>],
+    [4, <div key={4} className="flex-1 min-w-0 text-data text-soft">{data.pdProtocols}</div>],
+    [5, <div key={5} className="flex-1 min-w-0 text-data text-soft">{data.pdPower}</div>],
   ];
 
   return (

@@ -49,13 +49,13 @@ export default function ImagePreviewModal({
     >
       {/* Dialog */}
       <div
-        className="relative bg-[#D9DDEE] rounded-2xl p-6 flex flex-col items-center max-w-[360px] w-full mx-4 shadow-2xl"
+        className="relative bg-image-bg rounded-2xl p-6 flex flex-col items-center max-w-[360px] w-full mx-4 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close button */}
         <button
           onClick={onClose}
-          className="absolute top-3 right-3 text-slate-500 hover:text-slate-700 cursor-pointer"
+          className="absolute top-3 right-3 text-modal-text-muted hover:text-modal-text-hover cursor-pointer"
         >
           <X size={18} />
         </button>
@@ -68,19 +68,19 @@ export default function ImagePreviewModal({
         />
 
         {/* Metadata */}
-        <p className="text-base font-semibold text-slate-800 mt-4 text-center">{name}</p>
+        <p className="text-base font-semibold text-modal-text mt-4 text-center">{name}</p>
         {author && (
-          <p className="text-xs text-slate-600 mt-1">By {author}</p>
+          <p className="text-xs text-modal-text-secondary mt-1">By {author}</p>
         )}
         {license && (
-          <p className="text-fine text-slate-500 mt-0.5">{license}</p>
+          <p className="text-fine text-modal-text-muted mt-0.5">{license}</p>
         )}
         {sourceUrl && (
           <a
             href={sourceUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1 text-fine text-blue-600 underline mt-1 cursor-pointer"
+            className="flex items-center gap-1 text-fine text-modal-link underline mt-1 cursor-pointer"
           >
             View on Wikimedia Commons
             <ExternalLink size={10} />
@@ -90,7 +90,7 @@ export default function ImagePreviewModal({
         {/* Download button */}
         <button
           onClick={handleDownload}
-          className="mt-4 flex items-center gap-2 px-4 py-2.5 bg-white rounded-lg text-data font-medium text-slate-800 hover:bg-slate-100 cursor-pointer shadow-sm"
+          className="mt-4 flex items-center gap-2 px-4 py-2.5 bg-white rounded-lg text-data font-medium text-modal-text hover:bg-modal-surface cursor-pointer shadow-sm"
         >
           <Download size={16} />
           Download SVG

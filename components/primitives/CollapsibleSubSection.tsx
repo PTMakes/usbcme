@@ -22,15 +22,15 @@ export default function CollapsibleSubSection({
         onClick={() => setExpanded((e) => !e)}
         className="flex items-center gap-1.5 w-full text-left cursor-pointer mb-0.5"
       >
-        <span className="text-lg font-semibold tracking-[1.2px] text-white/38 uppercase">
+        <span className="text-lg font-semibold tracking-[1.2px] text-muted uppercase">
           {label}
         </span>
         {expanded ? (
-          <ChevronUp size={18} className="text-white/38" />
+          <ChevronUp size={18} className="text-muted" />
         ) : (
-          <ChevronDown size={18} className="text-white/38" />
+          <ChevronDown size={18} className="text-muted" />
         )}
-        <div className="flex-1 h-px bg-white/7 ml-2.5" />
+        <div className="flex-1 h-px bg-divider ml-2.5" />
       </button>
       {expanded && <div>{children}</div>}
     </div>

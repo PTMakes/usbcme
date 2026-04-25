@@ -5,8 +5,8 @@ function IntroRow({ icon: Icon, title, body }: { icon: LucideIcon; title: string
   return (
     <div className="flex items-start gap-2.5">
       <Icon size={16} className="text-accent shrink-0 mt-0.5" />
-      <p className="text-sm text-white/70 leading-relaxed">
-        <span className="font-bold text-white">{title}&nbsp;&nbsp;</span>
+      <p className="text-sm text-soft leading-relaxed">
+        <span className="font-bold text-main">{title}&nbsp;&nbsp;</span>
         {body}
       </p>
     </div>
@@ -16,7 +16,7 @@ function IntroRow({ icon: Icon, title, body }: { icon: LucideIcon; title: string
 export default function IntroSection() {
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-sm text-white/70 leading-relaxed">
+      <p className="text-sm text-soft leading-relaxed">
         USB standards separate{' '}
         <span className="font-semibold text-accent">data transfer</span>
         {' '}and{' '}
@@ -47,7 +47,7 @@ export default function IntroSection() {
         body="USB-C can carry non-USB signals over the same cable — DisplayPort, HDMI, Thunderbolt, and more. These are negotiated at connection time and require support from both the cable and the connected devices."
       />
 
-      <p className="text-sm text-white/38 leading-relaxed">
+      <p className="text-sm text-muted leading-relaxed">
         The charts below show each category sorted chronologically so you can follow how capabilities evolved over time.
       </p>
     </div>

@@ -59,13 +59,13 @@ export default function HeaderRow({
             className="flex items-center gap-0.5 cursor-pointer text-left"
             style={fixedWidth !== undefined ? { width: fixedWidth, flexShrink: 0 } : { flex: 1, minWidth: 0 }}
           >
-            <span className="text-fine font-semibold tracking-[1.2px] text-white/38 uppercase truncate">
+            <span className="text-fine font-semibold tracking-[1.2px] text-muted uppercase truncate">
               {col}
             </span>
             {isSorted && (
               ascending
-                ? <ChevronUp size={11} className="text-white/38 shrink-0" />
-                : <ChevronDown size={11} className="text-white/38 shrink-0" />
+                ? <ChevronUp size={11} className="text-muted shrink-0" />
+                : <ChevronDown size={11} className="text-muted shrink-0" />
             )}
           </button>
         );
@@ -77,7 +77,7 @@ export default function HeaderRow({
         <div className="relative ml-1 shrink-0" ref={menuRef}>
           <button
             onClick={() => setMenuOpen((o) => !o)}
-            className="text-white/38 hover:text-white/60 cursor-pointer"
+            className="text-muted hover:text-faint cursor-pointer"
             title="Show / hide columns"
           >
             <Columns3 size={16} />
@@ -88,7 +88,7 @@ export default function HeaderRow({
                 <button
                   key={ci}
                   onClick={() => onToggleColumn(ci)}
-                  className="flex items-center gap-2 w-full px-3 py-1.5 text-data text-white/80 hover:bg-white/5 cursor-pointer text-left"
+                  className="flex items-center gap-2 w-full px-3 py-1.5 text-data text-prominent hover:bg-hover-bg cursor-pointer text-left"
                 >
                   <span className={`w-3.5 h-3.5 border rounded-sm flex items-center justify-center text-icon shrink-0 ${hiddenColumns.has(ci) ? 'border-white/30' : 'border-accent bg-accent/20 text-accent'}`}>
                     {!hiddenColumns.has(ci) && '✓'}
