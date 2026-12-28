@@ -5,7 +5,13 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
-  // Override default ignores of eslint-config-next.
+  {
+    rules: {
+      // Static export serves generated SVGs, data URIs, and pre-rendered WebP previews via <img>.
+      "@next/next/no-img-element": "off",
+    },
+  },
+  // Override default ignores of eslint-config-next:
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",

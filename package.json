@@ -2,12 +2,14 @@
   "name": "usbcme-web",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
+    "generate-art": "node scripts/generate-connector-art.ts",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "generate-zip": "node scripts/generate-zip.mjs"
+    "test": "node --test tests/*.test.ts"
   },
   "dependencies": {
     "lucide-react": "^1.8.0",
