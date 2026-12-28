@@ -24,6 +24,9 @@ export function DocumentationProvider({ children }: { children: ReactNode }) {
         event.preventDefault();
         event.stopImmediatePropagation();
         setCitation(null);
+      } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        // Prevent arrow keys from navigating an underlying ImagePreviewModal.
+        event.stopImmediatePropagation();
       }
     };
     document.addEventListener('keydown', handler, true);

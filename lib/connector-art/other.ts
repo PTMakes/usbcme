@@ -188,7 +188,7 @@ const usb3Header: ConnectorArt = {
 
 const POGO = 'Multicomp Pro MP009322 / MP009335 datasheet';
 const pogoPins = (d: number): Contact[] =>
-  row(['VBUS', 'D-', 'D+', 'GND'], pitched(4, 2.54), 0, d, d).map((c) => ({ ...c, round: true }));
+  row([1, 2, 3, 4], pitched(4, 2.54), 0, d, d).map((c) => ({ ...c, round: true }));
 
 const pogo: ConnectorArt = {
   receptacle: {

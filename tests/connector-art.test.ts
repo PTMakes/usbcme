@@ -73,9 +73,16 @@ for (const [id, art] of entries) {
     const byPin = new Map(art.receptacle!.contacts.map((c) => [c.pin, c]));
     for (const c of art.plug!.contacts) {
       const other = byPin.get(c.pin);
-      assert.ok(other, `receptacle has no pin ${c.pin}`);
-      assert.ok(Math.abs(-c.x - other.x) < 0.01, `pin ${c.pin}: plug ${-c.x}, receptacle ${other.x}`);
-      assert.ok(Math.abs(c.y + (art.mateOffsetY ?? 0) - other.y) < 0.7, `pin ${c.pin} is on the wrong row`);
+      if (other) {
+        assert.ok(Math.abs(-c.x - other.x) < 0.01, `pin ${c.pin}: plug ${-c.x}, receptacle ${other.x}`);
+        assert.ok(Math.abs(c.y + (art.mateOffsetY ?? 0) - other.y) < 0.7, `pin ${c.pin} is on the wrong row`);
+        continue;
+      }
+      // Double-sided reversible plugs (e.g. Lightning R1–R8) carry a 180°-rotated mirror set on the opposite face.
+      const flipped = c.pin.startsWith('R') ? byPin.get(`C${c.pin.slice(1)}`) : undefined;
+      assert.ok(flipped, `receptacle has no pin ${c.pin}`);
+      assert.ok(Math.abs(c.x - flipped.x) < 0.01, `pin ${c.pin} (180°): plug ${c.x}, receptacle ${flipped.x}`);
+      assert.ok(Math.abs(-c.y + (art.mateOffsetY ?? 0) - flipped.y) < 0.7, `pin ${c.pin} (180°) is on the wrong row`);
     }
   });
 }
@@ -125,7 +132,7 @@ test('contact counts match the specifications', () => {
     'samsung-18-pin': [18, 18], 'samsung-20-pin': [20, 20],
     'samsung-galaxy-tab-30-pin': [30, 30], 'htc-extusb': [11, 11],
     'samsung-11-pin-micro-usb': [11, 11], 'sony-multi-port': [15, 15],
-    'apple-lightning': [8, 8], 'apple-smart-connector': [3, 3],
+    'apple-lightning': [16, 8], 'apple-smart-connector': [3, 3],
     'magsafe-1': [5, 5], 'magsafe-2': [5, 5], 'magsafe-3': [5, 5],
     'surface-connect': [40, 40], 'xbox-controller-port': [5, 5],
     'xbox-360-breakaway': [4, 4], 'esatap': [13, 13], 'pdmi': [30, 30],

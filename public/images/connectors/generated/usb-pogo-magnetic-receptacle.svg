@@ -5,8 +5,8 @@
 <path d="M-9.81 0A2.5 2.5 0 0 1 -7.31 -2.5L7.31 -2.5A2.5 2.5 0 0 1 9.81 0L9.81 0A2.5 2.5 0 0 1 7.31 2.5L-7.31 2.5A2.5 2.5 0 0 1 -9.81 0Z" fill="#23272F" stroke="#4B5563" stroke-width="0.04"/>
 <path d="M-11.6 0A0.6 0.6 0 0 1 -11 -0.6L-11 -0.6A0.6 0.6 0 0 1 -10.4 0L-10.4 0A0.6 0.6 0 0 1 -11 0.6L-11 0.6A0.6 0.6 0 0 1 -11.6 0Z" fill="#B4BBC6" stroke="#4B5563" stroke-width="0.04"/>
 <path d="M10.4 0A0.6 0.6 0 0 1 11 -0.6L11 -0.6A0.6 0.6 0 0 1 11.6 0L11.6 0A0.6 0.6 0 0 1 11 0.6L11 0.6A0.6 0.6 0 0 1 10.4 0Z" fill="#B4BBC6" stroke="#4B5563" stroke-width="0.04"/>
-<rect x="-4.81" y="-1" width="2" height="2" rx="1" fill="#D9A63A"><title>Pin VBUS</title></rect>
-<rect x="-2.27" y="-1" width="2" height="2" rx="1" fill="#D9A63A"><title>Pin D-</title></rect>
-<rect x="0.27" y="-1" width="2" height="2" rx="1" fill="#D9A63A"><title>Pin D+</title></rect>
-<rect x="2.81" y="-1" width="2" height="2" rx="1" fill="#D9A63A"><title>Pin GND</title></rect>
+<rect x="-4.81" y="-1" width="2" height="2" rx="1" fill="#D9A63A"><title>Pin 1</title></rect>
+<rect x="-2.27" y="-1" width="2" height="2" rx="1" fill="#D9A63A"><title>Pin 2</title></rect>
+<rect x="0.27" y="-1" width="2" height="2" rx="1" fill="#D9A63A"><title>Pin 3</title></rect>
+<rect x="2.81" y="-1" width="2" height="2" rx="1" fill="#D9A63A"><title>Pin 4</title></rect>
 </svg>

@@ -14,7 +14,9 @@ import { drawingSourceUrl } from '../data/connectorDrawingSources.ts';
 import { absentConnectorSides, connectorDimensionOverrides, usbMatingDepths } from '../data/connectorDimensions.ts';
 import type { ConnectorDimension } from '../data/types.ts';
 import { connectorArt } from '../lib/connector-art/index.ts';
+import { connectorPinouts } from '../lib/connector-art/pinouts.ts';
 import { renderSvg } from '../lib/connector-art/render.ts';
+import { renderPinoutSvg } from '../lib/connector-art/renderPinout.ts';
 import { bounds } from '../lib/connector-art/shapes.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -72,6 +74,27 @@ for (const { id, name } of [...connectors, ...proprietaryConnectors]) {
       ...(view.caveat && { caveat: view.caveat }),
     });
   }
+
+  // Generate a color-coded pinout diagram SVG for every connector (preferring receptacle front view).
+  const pinoutKind = art.receptacle ? 'receptacle' : 'plug';
+  const pinoutView = art[pinoutKind];
+  const pinout = connectorPinouts[id];
+  if (!pinoutView) throw new Error(`No base view for pinout: ${id}`);
+  if (!pinout) throw new Error(`Missing pinout definition: ${id}`);
+  const pinoutFile = `${id}-pinout.svg`;
+  const { w: pw, h: ph } = bounds(pinoutView.outline);
+  files.set(join(svgDir, pinoutFile), renderPinoutSvg(name, pinoutView, pinoutKind, pinout));
+  manifest[id].push({
+    kind: 'pinout',
+    label: 'Pinout',
+    path: `/images/connectors/generated/${pinoutFile}`,
+    widthMm: pw,
+    heightMm: ph,
+    source: pinoutView.source,
+    sourceUrl: drawingSourceUrl(id, pinoutKind),
+    fidelity: pinoutView.fidelity,
+    ...(pinout.note ? { caveat: pinout.note } : pinoutView.caveat ? { caveat: pinoutView.caveat } : {}),
+  });
 }
 
 const unknown = Object.keys(connectorArt).filter((id) => !manifest[id]);

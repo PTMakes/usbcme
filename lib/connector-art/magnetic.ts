@@ -1,6 +1,6 @@
 /** Reversible charging and accessory interfaces with exposed contacts. */
 import type { ConnectorArt, Contact } from './types.ts';
-import { contactRows, estimatedShell, estimatedSurface } from './estimated.ts';
+import { estimatedShell, estimatedSurface } from './estimated.ts';
 import { circle, pitched, rect, row } from './shapes.ts';
 import { flip } from './usb.ts';
 
@@ -31,21 +31,57 @@ const smartConnector: ConnectorArt = {
   },
 };
 
-const lightning = estimatedShell([7, 1.75], [6.7, 1.5], [8],
+const lightningXs = pitched(8, 6.7 * 0.77 / 8);
+const lightningRecContacts: Contact[] = row(
+  ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8'],
+  lightningXs,
+  0.62,
+  0.34,
+  0.22,
+);
+const lightningPlugBottom: Contact[] = flip(
+  row(['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8'], lightningXs, 0.58, 0.34, 0.2),
+);
+// Reverse face is rotated 180° around the plug axis so either orientation mates with C1–C8.
+const lightningPlugTop: Contact[] = row(
+  ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8'],
+  lightningXs,
+  -0.58,
+  0.34,
+  0.2,
+);
+const lightningBase = estimatedShell([7, 1.75], [6.7, 1.5], [8],
   'Apple Accessory Design Guidelines and commonly reported Lightning blade dimensions',
-  'Eight contacts on the facing side; the reversible plug has a second set of eight pads on its opposite face. Blade and receptacle geometry estimated.', 'rounded');
-// Lightning has a solid exposed blade and two equivalent sets of pads; the front
-// view represents one mating contact row schematically.
+  'Standard 8-contact single-sided receptacle (contacts along one wall); the 2015–2017 iPad Pro used a 16-contact double-sided receptacle for USB 3.0. Blade and receptacle geometry estimated.', 'rounded');
 const lightningPair: ConnectorArt = {
-  ...lightning,
-  receptacle: { ...lightning.receptacle!, solids: [] },
-  plug: { ...lightning.plug!, cavities: [] },
+  ...lightningBase,
+  receptacle: {
+    ...lightningBase.receptacle!,
+    solids: [],
+    contacts: lightningRecContacts,
+  },
+  plug: {
+    ...lightningBase.plug!,
+    cavities: [],
+    contacts: [...lightningPlugBottom, ...lightningPlugTop],
+    caveat: 'Double-sided reversible blade with 8 pads on both top and bottom faces (16 pads total) so either orientation mates with the receptacle’s 8 contacts. Blade geometry estimated.',
+  },
 };
 
-const surfacePins = contactRows([20, 20], [22, 3.5]);
+const surfaceXs = pitched(20, 22 * 0.8 / 20);
+const surfaceTopIds = Array.from({ length: 20 }, (_, i) => `C${i + 1}`);
+const surfaceBotIds = Array.from({ length: 20 }, (_, i) => `C${i + 21}`);
+const surfaceRecPins: Contact[] = [
+  ...row(surfaceTopIds, surfaceXs, -1.52, 0.48, 0.42),
+  ...row(surfaceBotIds, surfaceXs, 1.52, 0.48, 0.42),
+];
+const surfacePlugPins: Contact[] = flip([
+  ...row(surfaceTopIds, surfaceXs, -1.42, 0.48, 0.4),
+  ...row(surfaceBotIds, surfaceXs, 1.42, 0.48, 0.4),
+]);
 const surface = estimatedShell([23, 4.1], [22.5, 3.8], [20, 20],
   'Surface Pro 3 dock teardown (40-position Surflink); Surface Dock 2 product FAQ',
-  'Dock connector shown with forty contact positions; charging-only cable may populate twelve. Mating tab size and contact layout estimated separately from cable drum dimensions.', 'rounded');
+  'Reversible 40-contact slot receptacle (20 contacts along top and bottom walls) mating with a solid double-sided blade plug; charging-only cables may populate 12 contacts. Dimensions and pitch estimated.', 'rounded');
 
 export const magneticArt = {
   'apple-lightning': lightningPair,
@@ -55,7 +91,7 @@ export const magneticArt = {
   'magsafe-3': magSafe([17.8, 3.3], [17.5, 3], 2.5, 'Apple MacBook Pro 2021 quick start guide; third-party MagSafe 3 measurements'),
   'surface-connect': {
     ...surface,
-    receptacle: { ...surface.receptacle!, contacts: surfacePins },
-    plug: { ...surface.plug!, contacts: flip(surfacePins) },
+    receptacle: { ...surface.receptacle!, solids: [], contacts: surfaceRecPins },
+    plug: { ...surface.plug!, cavities: [], contacts: surfacePlugPins },
   },
 } satisfies Record<string, ConnectorArt>;

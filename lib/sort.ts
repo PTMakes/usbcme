@@ -24,8 +24,13 @@ export function useSortableTable(initialColumn = 0, initialAscending = true) {
   return { sort, onSort };
 }
 
-/** Orders "2004", "c. 2004" and "Varies" by year, with undated entries last. */
-export function compareYears(a: string, b: string): number {
-  const year = (s: string) => Number(s.match(/\d{4}/)?.[0] ?? 9999);
-  return year(a) - year(b);
+/** Orders "2004", "c. 2004" and "Varies" by year, keeping undated entries last. */
+export function compareYears(a: string, b: string, ascending = true): number {
+  const yearA = a.match(/\d{4}/)?.[0];
+  const yearB = b.match(/\d{4}/)?.[0];
+  if (!yearA && !yearB) return 0;
+  if (!yearA) return 1;
+  if (!yearB) return -1;
+  const cmp = Number(yearA) - Number(yearB);
+  return ascending ? cmp : -cmp;
 }

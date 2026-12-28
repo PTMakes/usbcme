@@ -27,8 +27,15 @@ registerHooks({
 });
 
 const { connectors, proprietaryConnectors } = await import('../data/connectors.ts');
+const { dataProtocols, proprietaryDataProtocols } = await import('../data/dataProtocols.ts');
+const { alternativeModes } = await import('../data/alternativeModes.ts');
+const { powerProtocols, proprietaryPowerProtocols } = await import('../data/powerProtocols.ts');
+const { protocolDiagramForAltMode, protocolDiagramForData } = await import('../data/protocolDiagrams.ts');
 const { connectorDetails } = await import('../data/connectorDetails.ts');
 const { connectorDimensions, connectorDrawings } = await import('../data/connectorDrawings.generated.ts');
+const { connectorArt } = await import('../lib/connector-art/index.ts');
+const { connectorPinouts } = await import('../lib/connector-art/pinouts.ts');
+const { renderProtocolDiagramSvg } = await import('../lib/protocol-diagrams/renderSvg.ts');
 const lookups = await import('../lib/lookups.ts');
 const { describePower, protocolWatts } = await import('../lib/power.ts');
 const { compareYears } = await import('../lib/sort.ts');
@@ -49,6 +56,44 @@ const power = (id: string) => {
 
 test('connector ids are unique', () => {
   assert.equal(new Set(all.map((c) => c.id)).size, all.length);
+});
+
+test('connectors have unique sortOrder within each group and keep main connectors before offshoots', () => {
+  for (const group of [connectors, proprietaryConnectors]) {
+    const orders = group.map((c) => c.sortOrder);
+    assert.equal(new Set(orders).size, group.length);
+    for (const c of group) {
+      assert.ok(c.family.length > 0, c.id);
+    }
+  }
+
+  const orderedStandardIds = [...connectors]
+    .sort((a, b) => a.sortOrder - b.sortOrder)
+    .map((c) => c.id);
+
+  assert.deepEqual(orderedStandardIds, [
+    'usb-type-c',
+    'usb-type-c-usb2',
+    'usb-type-c-power-only',
+    'usb-type-a-3',
+    'usb-pd-standard-a',
+    'usb-type-a-2',
+    'usb-type-a-1',
+    'usb-type-b-3',
+    'usb-pd-standard-b',
+    'usb-type-b-2',
+    'usb-type-b-1',
+    'usb-micro-a-3',
+    'usb-micro-b-3',
+    'usb-micro-ab-3',
+    'usb-pd-micro',
+    'usb-micro-a-2',
+    'usb-micro-b-2',
+    'usb-micro-ab-2',
+    'usb-mini-a-2',
+    'usb-mini-b-2',
+    'usb-mini-ab-2',
+  ]);
 });
 
 test('every connector has documentation, and nothing else does', () => {
@@ -81,16 +126,44 @@ test('all connectors have explicit plug and receptacle dimension records', () =>
   }
 });
 
-test('every applicable connector side has a generated drawing', () => {
+test('every applicable connector side and pinout has a generated drawing', () => {
   for (const c of all) {
     const sides = connectorDimensions[c.id].filter((d) => d.status !== 'not-applicable');
     const drawings = connectorDrawings[c.id];
-    assert.deepEqual(drawings.map((d) => d.kind), sides.map((d) => d.kind), c.id);
+    assert.deepEqual(drawings.map((d) => d.kind), [...sides.map((d) => d.kind), 'pinout'], c.id);
     for (const d of drawings) {
       assert.ok(existsSync(new URL(`public${d.path}`, root)), d.path);
       assert.match(d.sourceUrl, /^https?:\/\/\S+$/, d.path);
       if (d.fidelity === 'estimated') assert.ok(d.caveat, d.path);
     }
+  }
+});
+
+test('every connector contact has an explicit pinout mapping', () => {
+  for (const c of all) {
+    const art = connectorArt[c.id];
+    const baseView = art.receptacle ?? art.plug;
+    assert.ok(baseView, c.id);
+    const pinout = connectorPinouts[c.id];
+    assert.ok(pinout, `missing pinout for ${c.id}`);
+    for (const contact of baseView.contacts) {
+      assert.ok(pinout.pins[contact.pin], `missing pin ${contact.pin} for ${c.id}`);
+    }
+  }
+});
+
+test('every data protocol and alternate mode renders a valid wire-sequence SVG', () => {
+  for (const spec of [...dataProtocols, ...proprietaryDataProtocols]) {
+    const diagram = protocolDiagramForData(spec);
+    assert.ok(diagram.steps.length > 0, spec.protocol);
+    const svg = renderProtocolDiagramSvg(diagram, spec.protocol);
+    assert.match(svg, /^<svg[\s\S]*<\/svg>$/, spec.protocol);
+  }
+  for (const mode of alternativeModes) {
+    const diagram = protocolDiagramForAltMode(mode);
+    assert.ok(diagram.steps.length > 0, mode.name);
+    const svg = renderProtocolDiagramSvg(diagram, mode.name);
+    assert.match(svg, /^<svg[\s\S]*<\/svg>$/, mode.name);
   }
 });
 
@@ -122,8 +195,36 @@ test('Type-C and USB PD connectors reach their own limits', () => {
   assert.equal(speed('usb-type-c-power-only'), undefined);
 });
 
+test('power protocols have unique sortOrder within each group and order newest/main families first', () => {
+  for (const group of [powerProtocols, proprietaryPowerProtocols]) {
+    const orders = group.map((p) => p.sortOrder);
+    assert.equal(new Set(orders).size, group.length);
+    for (const p of group) {
+      assert.ok(p.family.length > 0, p.protocol);
+    }
+  }
+
+  const orderedStandard = [...powerProtocols]
+    .sort((a, b) => a.sortOrder - b.sortOrder)
+    .map((p) => p.protocol);
+
+  assert.deepEqual(orderedStandard, [
+    'USB PD 3.2',
+    'USB PD 3.1 (EPR)',
+    'USB PD 3.0',
+    'USB PD 2.0',
+    'USB PD 1.0\n(PD Standard-A / B)',
+    'USB PD 1.0\n(PD Micro)',
+    'USB Type-C Current (CC advertisement)',
+    'USB BC 1.2',
+    'USB 3\n(Protocol Default Power)',
+    'USB 2\n(Protocol Default Power)',
+    'USB 1\n(Protocol Default Power)',
+  ]);
+});
+
 test('published wattage wins over volts × amps', () => {
-  const p = { year: '', protocol: '', vendor: '', compatibleConnectors: [], color: '' };
+  const p = { year: '', protocol: '', family: '', sortOrder: 0, vendor: '', compatibleConnectors: [] };
   assert.equal(describePower({ ...p, voltages: '5V, 20V', maxAmperage: '5A' }), '20V × 5A = 100W');
   assert.equal(describePower({ ...p, voltages: 'Not published', maxAmperage: 'Not published', maxWatts: 120 }), '120W');
   assert.equal(describePower({ ...p, voltages: '21V', maxAmperage: '5A', maxWatts: 100 }), '100W');
@@ -131,7 +232,8 @@ test('published wattage wins over volts × amps', () => {
 });
 
 test('years sort by number, with undated entries last', () => {
-  assert.deepEqual(['Varies', '2012', 'c. 2004', '1996'].sort(compareYears), ['1996', 'c. 2004', '2012', 'Varies']);
+  assert.deepEqual(['Varies', '2012', 'c. 2004', '1996'].sort((a, b) => compareYears(a, b)), ['1996', 'c. 2004', '2012', 'Varies']);
+  assert.deepEqual(['Varies', '2012', 'c. 2004', '1996'].sort((a, b) => compareYears(a, b, false)), ['2012', 'c. 2004', '1996', 'Varies']);
 });
 
 test('no page links to the documentation zip', () => {

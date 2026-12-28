@@ -2,6 +2,7 @@
   "name": "usbcme-web",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "generate-art": "node scripts/generate-connector-art.ts",

@@ -22,6 +22,16 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "source": "USB 2.0 Specification, Fig. 6-9",
       "sourceUrl": "https://www.alsa-project.org/files/pub/datasheets/usb/usb_20.pdf#page=127",
       "fidelity": "drawing"
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/usb-type-a-1-pinout.svg",
+      "widthMm": 12.5,
+      "heightMm": 5.12,
+      "source": "USB 2.0 Specification, Fig. 6-7",
+      "sourceUrl": "https://www.alsa-project.org/files/pub/datasheets/usb/usb_20.pdf#page=123",
+      "fidelity": "drawing"
     }
   ],
   "usb-type-b-1": [
@@ -43,6 +53,16 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "heightMm": 7.26,
       "source": "USB 2.0 Specification, Fig. 6-10",
       "sourceUrl": "https://www.alsa-project.org/files/pub/datasheets/usb/usb_20.pdf#page=128",
+      "fidelity": "drawing"
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/usb-type-b-1-pinout.svg",
+      "widthMm": 8.45,
+      "heightMm": 7.78,
+      "source": "USB 2.0 Specification, Fig. 6-8",
+      "sourceUrl": "https://www.alsa-project.org/files/pub/datasheets/usb/usb_20.pdf#page=124",
       "fidelity": "drawing"
     }
   ],
@@ -66,6 +86,16 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "source": "Mini-B ECN to the USB 2.0 Specification, Fig. 6-15",
       "sourceUrl": "https://0x04.net/~mwk/doc/usb/usb_20/ecn1-usb20-miniB-revd.pdf#page=25",
       "fidelity": "drawing"
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/usb-mini-b-2-pinout.svg",
+      "widthMm": 6.9,
+      "heightMm": 3.1,
+      "source": "Mini-B ECN to the USB 2.0 Specification, Fig. 6-11",
+      "sourceUrl": "https://0x04.net/~mwk/doc/usb/usb_20/ecn1-usb20-miniB-revd.pdf#page=19",
+      "fidelity": "drawing"
     }
   ],
   "usb-type-a-2": [
@@ -87,6 +117,16 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "heightMm": 4.5,
       "source": "USB 2.0 Specification, Fig. 6-9",
       "sourceUrl": "https://www.alsa-project.org/files/pub/datasheets/usb/usb_20.pdf#page=127",
+      "fidelity": "drawing"
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/usb-type-a-2-pinout.svg",
+      "widthMm": 12.5,
+      "heightMm": 5.12,
+      "source": "USB 2.0 Specification, Fig. 6-7",
+      "sourceUrl": "https://www.alsa-project.org/files/pub/datasheets/usb/usb_20.pdf#page=123",
       "fidelity": "drawing"
     }
   ],
@@ -110,6 +150,16 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "source": "USB 2.0 Specification, Fig. 6-10",
       "sourceUrl": "https://www.alsa-project.org/files/pub/datasheets/usb/usb_20.pdf#page=128",
       "fidelity": "drawing"
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/usb-type-b-2-pinout.svg",
+      "widthMm": 8.45,
+      "heightMm": 7.78,
+      "source": "USB 2.0 Specification, Fig. 6-8",
+      "sourceUrl": "https://www.alsa-project.org/files/pub/datasheets/usb/usb_20.pdf#page=124",
+      "fidelity": "drawing"
     }
   ],
   "usb-mini-a-2": [
@@ -132,6 +182,16 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "source": "On-The-Go Supplement to the USB 2.0 Specification Rev. 1.0a, Fig. 4-6",
       "sourceUrl": "https://www.rockbox.org/realwiki/pub/Main/DataSheets/OTG1_0a.pdf#page=27",
       "fidelity": "drawing"
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/usb-mini-a-2-pinout.svg",
+      "widthMm": 6.9,
+      "heightMm": 3.1,
+      "source": "On-The-Go Supplement to the USB 2.0 Specification Rev. 1.0a, Fig. 4-8",
+      "sourceUrl": "https://www.rockbox.org/realwiki/pub/Main/DataSheets/OTG1_0a.pdf#page=29",
+      "fidelity": "drawing"
     }
   ],
   "usb-mini-ab-2": [
@@ -139,6 +199,16 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "kind": "receptacle",
       "label": "Receptacle",
       "path": "/images/connectors/generated/usb-mini-ab-2-receptacle.svg",
+      "widthMm": 6.9,
+      "heightMm": 3.1,
+      "source": "On-The-Go Supplement to the USB 2.0 Specification Rev. 1.0a, Fig. 4-9",
+      "sourceUrl": "https://www.rockbox.org/realwiki/pub/Main/DataSheets/OTG1_0a.pdf#page=30",
+      "fidelity": "drawing"
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/usb-mini-ab-2-pinout.svg",
       "widthMm": 6.9,
       "heightMm": 3.1,
       "source": "On-The-Go Supplement to the USB 2.0 Specification Rev. 1.0a, Fig. 4-9",
@@ -156,6 +226,16 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "source": "Micro-USB Cables and Connectors Specification Rev. 1.01, Fig. 4-6",
       "sourceUrl": "https://iq.direct/datasheets/Micro-USB_1_01.pdf#page=19",
       "fidelity": "drawing"
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/usb-micro-a-2-pinout.svg",
+      "widthMm": 6.85,
+      "heightMm": 1.8,
+      "source": "Micro-USB Cables and Connectors Specification Rev. 1.01, Fig. 4-6",
+      "sourceUrl": "https://iq.direct/datasheets/Micro-USB_1_01.pdf#page=19",
+      "fidelity": "drawing"
     }
   ],
   "usb-micro-ab-2": [
@@ -163,6 +243,16 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "kind": "receptacle",
       "label": "Receptacle",
       "path": "/images/connectors/generated/usb-micro-ab-2-receptacle.svg",
+      "widthMm": 6.9,
+      "heightMm": 1.85,
+      "source": "Micro-USB Cables and Connectors Specification Rev. 1.01, Fig. 4-9",
+      "sourceUrl": "https://iq.direct/datasheets/Micro-USB_1_01.pdf#page=22",
+      "fidelity": "drawing"
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/usb-micro-ab-2-pinout.svg",
       "widthMm": 6.9,
       "heightMm": 1.85,
       "source": "Micro-USB Cables and Connectors Specification Rev. 1.01, Fig. 4-9",
@@ -190,6 +280,16 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "source": "Micro-USB Cables and Connectors Specification Rev. 1.01, Fig. 4-7",
       "sourceUrl": "https://iq.direct/datasheets/Micro-USB_1_01.pdf#page=20",
       "fidelity": "drawing"
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/usb-micro-b-2-pinout.svg",
+      "widthMm": 6.9,
+      "heightMm": 1.85,
+      "source": "Micro-USB Cables and Connectors Specification Rev. 1.01, Fig. 4-10",
+      "sourceUrl": "https://iq.direct/datasheets/Micro-USB_1_01.pdf#page=23",
+      "fidelity": "drawing"
     }
   ],
   "usb-type-a-3": [
@@ -211,6 +311,16 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "heightMm": 4.5,
       "source": "USB 3.1 Legacy Cable and Connector Specification Rev. 1.0, Fig. 5-4",
       "sourceUrl": "https://www.usb.org/sites/default/files/CabConn_Legacy_3_1_Compliance_Rev_1_1.pdf#page=32",
+      "fidelity": "drawing"
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/usb-type-a-3-pinout.svg",
+      "widthMm": 12.5,
+      "heightMm": 5.12,
+      "source": "USB 3.1 Legacy Cable and Connector Specification Rev. 1.0, Fig. 5-1",
+      "sourceUrl": "https://www.usb.org/sites/default/files/CabConn_Legacy_3_1_Compliance_Rev_1_1.pdf#page=33",
       "fidelity": "drawing"
     }
   ],
@@ -234,6 +344,16 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "source": "USB 3.1 Legacy Cable and Connector Specification Rev. 1.0, Fig. 5-10",
       "sourceUrl": "https://www.usb.org/sites/default/files/CabConn_Legacy_3_1_Compliance_Rev_1_1.pdf#page=35",
       "fidelity": "drawing"
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/usb-type-b-3-pinout.svg",
+      "widthMm": 8.45,
+      "heightMm": 10.8,
+      "source": "USB 3.1 Legacy Cable and Connector Specification Rev. 1.0, Fig. 5-9",
+      "sourceUrl": "https://www.usb.org/sites/default/files/CabConn_Legacy_3_1_Compliance_Rev_1_1.pdf#page=36",
+      "fidelity": "drawing"
     }
   ],
   "usb-micro-a-3": [
@@ -246,6 +366,16 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "source": "USB 3.1 Legacy Cable and Connector Specification Rev. 1.0, Fig. 5-13 (cont.)",
       "sourceUrl": "https://www.usb.org/sites/default/files/CabConn_Legacy_3_1_Compliance_Rev_1_1.pdf#page=42",
       "fidelity": "drawing"
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/usb-micro-a-3-pinout.svg",
+      "widthMm": 12.2,
+      "heightMm": 1.8,
+      "source": "USB 3.1 Legacy Cable and Connector Specification Rev. 1.0, Fig. 5-13 (cont.)",
+      "sourceUrl": "https://www.usb.org/sites/default/files/CabConn_Legacy_3_1_Compliance_Rev_1_1.pdf#page=42",
+      "fidelity": "drawing"
     }
   ],
   "usb-micro-ab-3": [
@@ -253,6 +383,16 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "kind": "receptacle",
       "label": "Receptacle",
       "path": "/images/connectors/generated/usb-micro-ab-3-receptacle.svg",
+      "widthMm": 12.25,
+      "heightMm": 1.85,
+      "source": "USB 3.1 Legacy Cable and Connector Specification Rev. 1.0, Fig. 5-12 (Key AB)",
+      "sourceUrl": "https://www.usb.org/sites/default/files/CabConn_Legacy_3_1_Compliance_Rev_1_1.pdf#page=40",
+      "fidelity": "drawing"
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/usb-micro-ab-3-pinout.svg",
       "widthMm": 12.25,
       "heightMm": 1.85,
       "source": "USB 3.1 Legacy Cable and Connector Specification Rev. 1.0, Fig. 5-12 (Key AB)",
@@ -280,6 +420,16 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "source": "USB 3.1 Legacy Cable and Connector Specification Rev. 1.0, Fig. 5-13",
       "sourceUrl": "https://www.usb.org/sites/default/files/CabConn_Legacy_3_1_Compliance_Rev_1_1.pdf#page=41",
       "fidelity": "drawing"
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/usb-micro-b-3-pinout.svg",
+      "widthMm": 12.25,
+      "heightMm": 1.85,
+      "source": "USB 3.1 Legacy Cable and Connector Specification Rev. 1.0, Fig. 5-12 (Key B)",
+      "sourceUrl": "https://www.usb.org/sites/default/files/CabConn_Legacy_3_1_Compliance_Rev_1_1.pdf#page=39",
+      "fidelity": "drawing"
     }
   ],
   "usb-pd-standard-a": [
@@ -304,6 +454,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://doc.xdevs.com/doc/Standards/USB%203.1/usb_31_030215/USB%20Power%20Delivery/USB_PD_R2_0%20V1.0%20-%2020140807.pdf#page=71",
       "fidelity": "partial",
       "caveat": "Mating face of the USB 3.1 version. The PD-detect and insertion-detect features are not drawn."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/usb-pd-standard-a-pinout.svg",
+      "widthMm": 12.5,
+      "heightMm": 5.12,
+      "source": "USB Power Delivery Specification Rev. 2.0, §3.1.1; USB 3.1 Legacy Cable and Connector Specification Rev. 1.0, Fig. 5-1 and 5-4",
+      "sourceUrl": "https://doc.xdevs.com/doc/Standards/USB%203.1/usb_31_030215/USB%20Power%20Delivery/USB_PD_R2_0%20V1.0%20-%2020140807.pdf#page=72",
+      "fidelity": "partial",
+      "caveat": "Same 9 contacts as USB 3 Type-A, rated to 5A / 20V (100W) with USB PD 1.0 BFSK signaling on VBUS."
     }
   ],
   "usb-pd-standard-b": [
@@ -328,6 +489,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://doc.xdevs.com/doc/Standards/USB%203.1/usb_31_030215/USB%20Power%20Delivery/USB_PD_R2_0%20V1.0%20-%2020140807.pdf#page=78",
       "fidelity": "partial",
       "caveat": "Mating face of the USB 3.1 version. The extra ID contact is not drawn."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/usb-pd-standard-b-pinout.svg",
+      "widthMm": 8.45,
+      "heightMm": 10.8,
+      "source": "USB Power Delivery Specification Rev. 2.0, §3.1.1; USB 3.1 Legacy Cable and Connector Specification Rev. 1.0, Fig. 5-9 and 5-10",
+      "sourceUrl": "https://doc.xdevs.com/doc/Standards/USB%203.1/usb_31_030215/USB%20Power%20Delivery/USB_PD_R2_0%20V1.0%20-%2020140807.pdf#page=79",
+      "fidelity": "partial",
+      "caveat": "Same 9 contacts as USB 3 Type-B, rated to 5A / 20V (100W) with USB PD 1.0 BFSK signaling on VBUS."
     }
   ],
   "usb-pd-micro": [
@@ -352,6 +524,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://iq.direct/datasheets/Micro-USB_1_01.pdf#page=20",
       "fidelity": "partial",
       "caveat": "Micro-B shown. PD Micro connectors are mechanically identical to the ordinary ones."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/usb-pd-micro-pinout.svg",
+      "widthMm": 6.9,
+      "heightMm": 1.85,
+      "source": "USB Power Delivery Specification Rev. 2.0, §3.1.1; Micro-USB Cables and Connectors Specification Rev. 1.01, Fig. 4-7 and 4-10",
+      "sourceUrl": "https://iq.direct/datasheets/Micro-USB_1_01.pdf#page=23",
+      "fidelity": "partial",
+      "caveat": "Mechanically identical to Micro-USB, rated to 3A / 20V (60W) with USB PD 1.0 BFSK signaling on VBUS."
     }
   ],
   "usb-type-c": [
@@ -374,6 +557,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "source": "USB Type-C Cable and Connector Specification Rel. 2.4, Fig. 3-3",
       "sourceUrl": "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/196/USB-Type_2D00_C-Spec-R2.4-_2D00_-October-2024.pdf#page=53",
       "fidelity": "drawing"
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/usb-type-c-pinout.svg",
+      "widthMm": 8.34,
+      "heightMm": 2.56,
+      "source": "USB Type-C Cable and Connector Specification Rel. 2.4, Fig. 3-1",
+      "sourceUrl": "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/196/USB-Type_2D00_C-Spec-R2.4-_2D00_-October-2024.pdf#page=48",
+      "fidelity": "drawing",
+      "caveat": "24-pin reversible receptacle. Plug omits B6/B7 (D+/D− on one side only) and uses B5 as VCONN."
     }
   ],
   "usb-type-c-usb2": [
@@ -396,6 +590,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "source": "USB Type-C Cable and Connector Specification Rel. 2.4, §3.2 (USB 2.0 plug)",
       "sourceUrl": "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/196/USB-Type_2D00_C-Spec-R2.4-_2D00_-October-2024.pdf#page=53",
       "fidelity": "drawing"
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/usb-type-c-usb2-pinout.svg",
+      "widthMm": 8.34,
+      "heightMm": 2.56,
+      "source": "USB Type-C Cable and Connector Specification Rel. 2.4, §3.2 (USB 2.0 receptacle)",
+      "sourceUrl": "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/196/USB-Type_2D00_C-Spec-R2.4-_2D00_-October-2024.pdf#page=48",
+      "fidelity": "drawing",
+      "caveat": "SuperSpeed TX/RX pins (A2–A3, A10–A11, B2–B3, B10–B11) are omitted."
     }
   ],
   "usb-type-c-power-only": [
@@ -418,6 +623,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "source": "USB Type-C Cable and Connector Specification Rel. 2.4, §3.2 (Power-Only plug)",
       "sourceUrl": "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/196/USB-Type_2D00_C-Spec-R2.4-_2D00_-October-2024.pdf#page=47",
       "fidelity": "drawing"
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/usb-type-c-power-only-pinout.svg",
+      "widthMm": 8.34,
+      "heightMm": 2.56,
+      "source": "USB Type-C Cable and Connector Specification Rel. 2.4, §3.2 (Power-Only receptacle)",
+      "sourceUrl": "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/196/USB-Type_2D00_C-Spec-R2.4-_2D00_-October-2024.pdf#page=48",
+      "fidelity": "drawing",
+      "caveat": "14-contact power-only receptacle: D+/D− shorted internally for charging detection; no USB data routed."
     }
   ],
   "motherboard-usb-1-1-header": [
@@ -442,6 +658,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://pdfcoffee.com/scott-mueller-upgrading-and-repairing-pcs-22nd-edition-2015-que-publishing-pdf-free.html",
       "fidelity": "estimated",
       "caveat": "Cable-side socket envelope and contact recesses estimated from the mating header."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/motherboard-usb-1-1-header-pinout.svg",
+      "widthMm": 12.7,
+      "heightMm": 5.08,
+      "source": "Typical motherboard 2 × 5, 2.54 mm pin header; pre-standard board layouts vary",
+      "sourceUrl": "https://pdfcoffee.com/scott-mueller-upgrading-and-repairing-pcs-22nd-edition-2015-que-publishing-pdf-free.html",
+      "fidelity": "estimated",
+      "caveat": "Pre-standard 2×5 motherboard header; exact pin order varied between board vendors."
     }
   ],
   "powered-usb": [
@@ -466,6 +693,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://www.poweredusb.org/pdf/PoweredUSB_v08g.pdf#page=15",
       "fidelity": "partial",
       "caveat": "The specification marks this drawing \"for reference only\". The latch is not drawn."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/powered-usb-pinout.svg",
+      "widthMm": 12.5,
+      "heightMm": 11.37,
+      "source": "PoweredUSB Electro/Mechanical Specification v0.8g, Fig. 4 (12 V, key position 1)",
+      "sourceUrl": "https://www.poweredusb.org/pdf/PoweredUSB_v08g.pdf#page=13",
+      "fidelity": "partial",
+      "caveat": "The specification marks this drawing \"for reference only\". The latch and shell flanges are not drawn."
     }
   ],
   "motherboard-usb-2-header": [
@@ -490,6 +728,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://cdrdv2-public.intel.com/600569/600569-fpio-dg-rev1p1.pdf#page=20",
       "fidelity": "estimated",
       "caveat": "Cable-side socket envelope and contact recesses estimated from the mating header."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/motherboard-usb-2-header-pinout.svg",
+      "widthMm": 12.7,
+      "heightMm": 5.08,
+      "source": "Intel Front Panel I/O Connectivity Design Guide (100 mil pitch, pin 9 keyed)",
+      "sourceUrl": "https://cdrdv2-public.intel.com/600569/600569-fpio-dg-rev1p1.pdf#page=20",
+      "fidelity": "partial",
+      "caveat": "Intel 9-pin Front Panel USB 2.0 header (Pin 9 intentionally absent as mechanical key)."
     }
   ],
   "tta-24-pin": [
@@ -514,6 +763,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://www.slideserve.com/hien/tta-activities-on-standardization-of-integrated-i",
       "fidelity": "estimated",
       "caveat": "Socket envelope is published; plug dimensions, contact pitch, shell and row placement are estimated."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/tta-24-pin-pinout.svg",
+      "widthMm": 16.3,
+      "heightMm": 3,
+      "source": "TTA 24-pin standardization presentation and signal assignments",
+      "sourceUrl": "https://www.slideserve.com/hien/tta-activities-on-standardization-of-integrated-i",
+      "fidelity": "estimated",
+      "caveat": "Korean TTA standard TTAS.KO-06.0028 24-pin mobile connector."
     }
   ],
   "palm-universal-connector": [
@@ -534,6 +794,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "path": "/images/connectors/generated/palm-universal-connector-plug.svg",
       "widthMm": 23,
       "heightMm": 4,
+      "source": "Palm m500 series 16-pin connector signals, p. 3",
+      "sourceUrl": "https://www.interworldna.com/images/pico/pdfs/PALM_16-pin_signals.pdf#page=3",
+      "fidelity": "estimated",
+      "caveat": "Sixteen contact positions documented; width, height, latch and pitch estimated from the PDA connector form factor."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/palm-universal-connector-pinout.svg",
+      "widthMm": 24,
+      "heightMm": 4.5,
       "source": "Palm m500 series 16-pin connector signals, p. 3",
       "sourceUrl": "https://www.interworldna.com/images/pico/pdfs/PALM_16-pin_signals.pdf#page=3",
       "fidelity": "estimated",
@@ -562,6 +833,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://consolemods.org/wiki/images/0/01/HackingTheXbox_Free.pdf#page=278",
       "fidelity": "estimated",
       "caveat": "Five contact positions documented; proprietary keyed console shell and mating dimensions estimated."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/xbox-controller-port-pinout.svg",
+      "widthMm": 13.5,
+      "heightMm": 8,
+      "source": "Hacking the Xbox, Fig. F-2 — five-contact console connector",
+      "sourceUrl": "https://consolemods.org/wiki/images/0/01/HackingTheXbox_Free.pdf#page=278",
+      "fidelity": "estimated",
+      "caveat": "Standard USB 1.1 signals plus an extra composite video-sync line for light guns."
     }
   ],
   "nokia-pop-port": [
@@ -586,6 +868,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://www.edn.com/wp-content/uploads/2008/09/nokia-9300-bb.pdf#page=25",
       "fidelity": "estimated",
       "caveat": "Contact count and single-row arrangement documented; dimensions, end catches and contact pitch estimated."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/nokia-pop-port-pinout.svg",
+      "widthMm": 19,
+      "heightMm": 4.4,
+      "source": "Nokia 9300 service manual, system connector; AllPinouts 14-pin diagram",
+      "sourceUrl": "https://www.edn.com/wp-content/uploads/2008/09/nokia-9300-bb.pdf#page=25",
+      "fidelity": "estimated",
+      "caveat": "Contact count and single-row arrangement documented; dimensions, end catches and contact pitch estimated."
     }
   ],
   "apple-dock-30-pin": [
@@ -598,7 +891,7 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "source": "Apple iPhone 4/4s recycling guide; ELABGUY Apple 30-pin connector drawing",
       "sourceUrl": "https://elabguy.com/drawing/APPLE-30F-V1A%20Drawing%20Rev1.0.pdf#page=1",
       "fidelity": "estimated",
-      "caveat": "Mating shell dimensions and contact positions estimated separately from the reported external cable body."
+      "caveat": "Single-row 30-contact strip along one face of the tongue; mating shell dimensions and contact pitch estimated separately from the reported external cable body."
     },
     {
       "kind": "plug",
@@ -609,7 +902,18 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "source": "Apple iPhone 4/4s recycling guide; ELABGUY Apple 30-pin connector drawing",
       "sourceUrl": "https://elabguy.com/drawing/APPLE-30M-V1AV%20Drawing%20Rev1.0.pdf#page=1",
       "fidelity": "estimated",
-      "caveat": "Mating shell dimensions and contact positions estimated separately from the reported external cable body."
+      "caveat": "Single-row 30-contact strip along one face of the tongue; mating shell dimensions and contact pitch estimated separately from the reported external cable body."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/apple-dock-30-pin-pinout.svg",
+      "widthMm": 22,
+      "heightMm": 2.7,
+      "source": "Apple iPhone 4/4s recycling guide; ELABGUY Apple 30-pin connector drawing",
+      "sourceUrl": "https://elabguy.com/drawing/APPLE-30F-V1A%20Drawing%20Rev1.0.pdf#page=1",
+      "fidelity": "estimated",
+      "caveat": "Secondary pinout reference; Apple never published the 30-pin Dock pinout."
     }
   ],
   "nikon-uc-e6": [
@@ -634,6 +938,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://cdn-10.nikon-cdn.com/pdf/manuals/coolpix/CP3100man.pdf#page=56",
       "fidelity": "estimated",
       "caveat": "Eight contacts documented; small keyed camera connector outline, pitch and dimensions estimated."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/nikon-uc-e6-pinout.svg",
+      "widthMm": 6.2,
+      "heightMm": 2.6,
+      "source": "Nikon Coolpix 3100 manual; UC-E6 8-pin pinout",
+      "sourceUrl": "https://cdn-10.nikon-cdn.com/pdf/manuals/coolpix/CP3100man.pdf#page=56",
+      "fidelity": "estimated",
+      "caveat": "8-pin mini camera connector combining USB 2.0 with analog composite video/audio."
     }
   ],
   "motorola-emu": [
@@ -658,6 +973,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://0x04.net/~mwk/doc/usb/usb_20/ecn1-usb20-miniB-revd.pdf#page=25",
       "fidelity": "drawing",
       "caveat": "Early five-contact Mini-B EMU version."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/motorola-emu-pinout.svg",
+      "widthMm": 6.9,
+      "heightMm": 3.1,
+      "source": "USB Mini-B ECN, Fig. 6-11; Motorola RAZR V3 developer reference",
+      "sourceUrl": "https://0x04.net/~mwk/doc/usb/usb_20/ecn1-usb20-miniB-revd.pdf#page=19",
+      "fidelity": "drawing",
+      "caveat": "Early 5-pin Mini-B shell multiplexing USB 2.0 and analog headset audio via Pin 4 resistor ID."
     }
   ],
   "palm-multi-connector": [
@@ -682,6 +1008,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://apitechwriter.com/Samples/Palm/PalmOS_Developer_Guide.pdf#page=266",
       "fidelity": "estimated",
       "caveat": "Separate charging and data sections follow the documented contact groups. Overall dimensions, pitch and latch are estimated."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/palm-multi-connector-pinout.svg",
+      "widthMm": 25,
+      "heightMm": 4.6,
+      "source": "Palm OS Platform Developer Guide, Multi-Connector pinout, pp. 266–267",
+      "sourceUrl": "https://apitechwriter.com/Samples/Palm/PalmOS_Developer_Guide.pdf#page=266",
+      "fidelity": "estimated",
+      "caveat": "Palm Athena 18-pin connector with separate 3-pin charging group (1–3) and 15-pin data/shield block."
     }
   ],
   "sony-ericsson-fast-port": [
@@ -702,6 +1039,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "path": "/images/connectors/generated/sony-ericsson-fast-port-plug.svg",
       "widthMm": 19,
       "heightMm": 4.4,
+      "source": "Sony Ericsson K750 white paper; FastPort reference dimensions",
+      "sourceUrl": "https://altehandys.de/downloads/wp-se-k750.pdf#page=6",
+      "fidelity": "estimated",
+      "caveat": "Nominal phone-side envelope commonly reported; twelve-contact strip, plug width and latch details are estimated."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/sony-ericsson-fast-port-pinout.svg",
+      "widthMm": 20,
+      "heightMm": 5,
       "source": "Sony Ericsson K750 white paper; FastPort reference dimensions",
       "sourceUrl": "https://altehandys.de/downloads/wp-se-k750.pdf#page=6",
       "fidelity": "estimated",
@@ -730,6 +1078,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://d1.amobbs.com/bbs_upload782111/files_49/ourdev_708386RPLYIR.pdf#page=54",
       "fidelity": "estimated",
       "caveat": "Eighteen contacts documented; shell, pitch, row arrangement and dimensions estimated."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/lg-18-pin-pinout.svg",
+      "widthMm": 12.8,
+      "heightMm": 3.2,
+      "source": "LG KP502/KP550 service manual, 18-pin MMI",
+      "sourceUrl": "https://d1.amobbs.com/bbs_upload782111/files_49/ourdev_708386RPLYIR.pdf#page=54",
+      "fidelity": "estimated",
+      "caveat": "LG 18-pin MMI connector reference (KP502/KP550-era)."
     }
   ],
   "samsung-20-pin": [
@@ -754,6 +1113,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://www.mobilgyujtemeny.hu/letolt/Service%20manual/Samsung/samsung_gt_b2100_servicemanual_en.pdf#page=45",
       "fidelity": "estimated",
       "caveat": "Twenty contacts reported; shell size, row arrangement and contact pitch estimated."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/samsung-20-pin-pinout.svg",
+      "widthMm": 10.8,
+      "heightMm": 2.6,
+      "source": "Samsung B2100 service manual and Samsung D800 20-pin pinouts",
+      "sourceUrl": "https://www.mobilgyujtemeny.hu/letolt/Service%20manual/Samsung/samsung_gt_b2100_servicemanual_en.pdf#page=45",
+      "fidelity": "estimated",
+      "caveat": "Representative Samsung 20-pin (D800/B2100) pinout from service manuals and secondary references."
     }
   ],
   "xbox-360-breakaway": [
@@ -778,6 +1148,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://download.microsoft.com/download/2/8/c/28cdbb94-1c41-4131-8e03-1b91765d382e/emeacontrollerwiredenfres.pdf#page=1",
       "fidelity": "estimated",
       "caveat": "Inline breakaway shape, four-contact layout and dimensions estimated."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/xbox-360-breakaway-pinout.svg",
+      "widthMm": 12,
+      "heightMm": 9,
+      "source": "Xbox 360 wired controller manual and four-contact breakaway cable references",
+      "sourceUrl": "https://download.microsoft.com/download/2/8/c/28cdbb94-1c41-4131-8e03-1b91765d382e/emeacontrollerwiredenfres.pdf#page=1",
+      "fidelity": "estimated",
+      "caveat": "Inline 4-pin safety breakaway carrying standard USB 2.0 signals."
     }
   ],
   "htc-extusb": [
@@ -802,6 +1183,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://www.pagepluscellular.com/media/33434/HTC_Touch_English_Manual.pdf#page=197",
       "fidelity": "estimated",
       "caveat": "Mini-B-compatible opening used as size reference; asymmetric shell and eleven-contact placement are approximate."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/htc-extusb-pinout.svg",
+      "widthMm": 6.9,
+      "heightMm": 3.1,
+      "source": "HTC Touch/Diamond manuals and ExtUSB pinout",
+      "sourceUrl": "https://www.pagepluscellular.com/media/33434/HTC_Touch_English_Manual.pdf#page=197",
+      "fidelity": "estimated",
+      "caveat": "11-pin asymmetric Mini-USB superset (C1–C5 match Mini-B; C6–C11 add stereo audio & mic)."
     }
   ],
   "esatap": [
@@ -826,6 +1218,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://asset.conrad.com/media10/add/160267/c1/-/gl/000717364DS01/datasheet-717364-socket-horizontal-mount-65283-65283-delock-content-1-pcs.pdf#page=2",
       "fidelity": "estimated",
       "caveat": "Representative dual-power combo interface; mating opening and plug dimensions, keyed tongue and contact placement estimated."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/esatap-pinout.svg",
+      "widthMm": 15,
+      "heightMm": 5.1,
+      "source": "Delock eSATAp + USB receptacle datasheet; eSATA and USB contact arrangements",
+      "sourceUrl": "https://asset.conrad.com/media10/add/160267/c1/-/gl/000717364DS01/datasheet-717364-socket-horizontal-mount-65283-65283-delock-content-1-pcs.pdf#page=2",
+      "fidelity": "estimated",
+      "caveat": "Combo eSATA + USB 2.0 receptacle with optional outer +12V power pads (eSATApd)."
     }
   ],
   "mini-displayport": [
@@ -847,6 +1250,16 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "heightMm": 4.5,
       "source": "VESA Mini DisplayPort Connector Standard 1.0, Fig. 2-14 and 2-15",
       "sourceUrl": "https://glenwing.github.io/docs/mDP-1.0.pdf#page=27",
+      "fidelity": "drawing"
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/mini-displayport-pinout.svg",
+      "widthMm": 7.5,
+      "heightMm": 4.6,
+      "source": "VESA Mini DisplayPort Connector Standard 1.0, Fig. 2-16 and 2-17",
+      "sourceUrl": "https://glenwing.github.io/docs/mDP-1.0.pdf#page=29",
       "fidelity": "drawing"
     }
   ],
@@ -872,6 +1285,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://download.omsystem.com/pages/inst/epl1/manual_epl1_ENU.pdf#page=2",
       "fidelity": "estimated",
       "caveat": "Twelve contacts reported; small camera connector shell, rows and pitch estimated."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/olympus-12-pin-pinout.svg",
+      "widthMm": 7.5,
+      "heightMm": 2.8,
+      "source": "Olympus E-PL1 manual, CB-USB6; twelve-pin replacement cable references",
+      "sourceUrl": "https://download.omsystem.com/pages/inst/epl1/manual_epl1_ENU.pdf#page=2",
+      "fidelity": "estimated",
+      "caveat": "Third-party CB-USB5/6 12-pin reference; Olympus does not publish an official pinout."
     }
   ],
   "motherboard-usb-3-header": [
@@ -896,6 +1320,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://www.intel.com/content/dam/doc/technical-specification/usb3-internal-connector-cable-specification.pdf#page=19",
       "fidelity": "estimated",
       "caveat": "Cable-side socket envelope and contact recesses estimated from the mating header."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/motherboard-usb-3-header-pinout.svg",
+      "widthMm": 22.65,
+      "heightMm": 7,
+      "source": "Intel USB 3.0 Internal Connector and Cable Specification, Fig. 3-1 and 3-2",
+      "sourceUrl": "https://www.intel.com/content/dam/doc/technical-specification/usb3-internal-connector-cable-specification.pdf#page=17",
+      "fidelity": "partial",
+      "caveat": "Intel 19-pin internal USB 3.0 header (Pin 20 omitted as mechanical key)."
     }
   ],
   "samsung-galaxy-tab-30-pin": [
@@ -920,6 +1355,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://files.customersaas.com/files/Manual/Samsung_P1000_Galaxy_Tab_User_manual.pdf#page=13",
       "fidelity": "estimated",
       "caveat": "Thirty contacts documented; shell and contact placement estimated. Samsung-specific keying is schematic."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/samsung-galaxy-tab-30-pin-pinout.svg",
+      "widthMm": 23,
+      "heightMm": 3.1,
+      "source": "Samsung Galaxy Tab P1000 user manual; 30-pin dock connector pinout",
+      "sourceUrl": "https://files.customersaas.com/files/Manual/Samsung_P1000_Galaxy_Tab_User_manual.pdf#page=13",
+      "fidelity": "estimated",
+      "caveat": "Samsung Galaxy Tab 30-pin reference (not interchangeable with Apple 30-pin)."
     }
   ],
   "apple-lightning": [
@@ -932,7 +1378,7 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "source": "Apple Accessory Design Guidelines and commonly reported Lightning blade dimensions",
       "sourceUrl": "https://developer-mdn.apple.com/accessories/Accessory-Design-Guidelines.pdf#page=33",
       "fidelity": "estimated",
-      "caveat": "Eight contacts on the facing side; the reversible plug has a second set of eight pads on its opposite face. Blade and receptacle geometry estimated."
+      "caveat": "Standard 8-contact single-sided receptacle (contacts along one wall); the 2015–2017 iPad Pro used a 16-contact double-sided receptacle for USB 3.0. Blade and receptacle geometry estimated."
     },
     {
       "kind": "plug",
@@ -943,7 +1389,18 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "source": "Apple Accessory Design Guidelines and commonly reported Lightning blade dimensions",
       "sourceUrl": "https://developer-mdn.apple.com/accessories/Accessory-Design-Guidelines.pdf#page=33",
       "fidelity": "estimated",
-      "caveat": "Eight contacts on the facing side; the reversible plug has a second set of eight pads on its opposite face. Blade and receptacle geometry estimated."
+      "caveat": "Double-sided reversible blade with 8 pads on both top and bottom faces (16 pads total) so either orientation mates with the receptacle’s 8 contacts. Blade geometry estimated."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/apple-lightning-pinout.svg",
+      "widthMm": 7,
+      "heightMm": 1.75,
+      "source": "Apple Accessory Design Guidelines and commonly reported Lightning blade dimensions",
+      "sourceUrl": "https://developer-mdn.apple.com/accessories/Accessory-Design-Guidelines.pdf#page=33",
+      "fidelity": "estimated",
+      "caveat": "Standard 8-contact single-sided receptacle; reversibility comes from the plug’s double-sided 8+8-pad blade (2015–2017 iPad Pro used a 16-pin double-sided receptacle for USB 3.0)."
     }
   ],
   "samsung-11-pin-micro-usb": [
@@ -968,6 +1425,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://www.quartz1.com/price/PIC/133Q1265000.pdf#page=1",
       "fidelity": "estimated",
       "caveat": "Micro-B-compatible envelope; interleaved contact strip shown schematically. Proprietary plug tolerances estimated."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/samsung-11-pin-micro-usb-pinout.svg",
+      "widthMm": 6.9,
+      "heightMm": 1.85,
+      "source": "Samsung 11-pin MHL cable datasheet and interleaved-contact pinout",
+      "sourceUrl": "https://www.quartz1.com/price/PIC/133Q1265000.pdf#page=1",
+      "fidelity": "estimated",
+      "caveat": "11-pin Micro-USB superset adding dedicated MHL video pins alongside standard USB 2.0."
     }
   ],
   "sony-multi-port": [
@@ -992,6 +1460,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://www.hardwarebook.info/Sony_Multi_Terminal",
       "fidelity": "estimated",
       "caveat": "Micro-B-compatible envelope and 15 contacts; additional contact layer and pitch estimated."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/sony-multi-port-pinout.svg",
+      "widthMm": 6.9,
+      "heightMm": 1.85,
+      "source": "Sony Multi/Micro USB Terminal manual; 15-pin Multi Terminal pinout",
+      "sourceUrl": "https://www.hardwarebook.info/Sony_Multi_Terminal",
+      "fidelity": "estimated",
+      "caveat": "15-pin Micro-USB superset (C1–C5 standard Micro-B; C6–C15 Sony Multi camera control/AV)."
     }
   ],
   "surface-connect": [
@@ -1004,7 +1483,7 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "source": "Surface Pro 3 dock teardown (40-position Surflink); Surface Dock 2 product FAQ",
       "sourceUrl": "https://dancharblog.wordpress.com/2015/06/16/surface-pro-3-landscape-docking-station-teardown-part-2/",
       "fidelity": "estimated",
-      "caveat": "Dock connector shown with forty contact positions; charging-only cable may populate twelve. Mating tab size and contact layout estimated separately from cable drum dimensions."
+      "caveat": "Reversible 40-contact slot receptacle (20 contacts along top and bottom walls) mating with a solid double-sided blade plug; charging-only cables may populate 12 contacts. Dimensions and pitch estimated."
     },
     {
       "kind": "plug",
@@ -1015,7 +1494,18 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "source": "Surface Pro 3 dock teardown (40-position Surflink); Surface Dock 2 product FAQ",
       "sourceUrl": "https://dancharblog.wordpress.com/2015/06/16/surface-pro-3-landscape-docking-station-teardown-part-2/",
       "fidelity": "estimated",
-      "caveat": "Dock connector shown with forty contact positions; charging-only cable may populate twelve. Mating tab size and contact layout estimated separately from cable drum dimensions."
+      "caveat": "Reversible 40-contact slot receptacle (20 contacts along top and bottom walls) mating with a solid double-sided blade plug; charging-only cables may populate 12 contacts. Dimensions and pitch estimated."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/surface-connect-pinout.svg",
+      "widthMm": 23,
+      "heightMm": 4.1,
+      "source": "Surface Pro 3 dock teardown (40-position Surflink); Surface Dock 2 product FAQ",
+      "sourceUrl": "https://dancharblog.wordpress.com/2015/06/16/surface-pro-3-landscape-docking-station-teardown-part-2/",
+      "fidelity": "estimated",
+      "caveat": "40-position Surflink dock interface (functional grouping from teardowns; Microsoft does not publish the official pinout)."
     }
   ],
   "apple-smart-connector": [
@@ -1040,6 +1530,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-pro-11-inch-4th-generation.pdf#page=3",
       "fidelity": "estimated",
       "caveat": "Device-side pad diameter and spacing are published; accessory-side pad geometry is estimated."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/apple-smart-connector-pinout.svg",
+      "widthMm": 13.9,
+      "heightMm": 3.96,
+      "source": "Apple iPad Pro 11-inch (4th generation) dimensional drawing, p. 3",
+      "sourceUrl": "https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-pro-11-inch-4th-generation.pdf#page=3",
+      "fidelity": "partial",
+      "caveat": "3-contact magnetic pad interface. Apple does not publish electrical pin assignments."
     }
   ],
   "motherboard-usb-type-e-header": [
@@ -1063,6 +1564,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://www.usb.org/sites/default/files/USB3p1_Front_Panel_CabCon_Implment_Doc_Rev1p1.pdf#page=10",
       "fidelity": "partial",
       "caveat": "Mating tongue and end posts only; the shell behind them is not drawn."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/motherboard-usb-type-e-header-pinout.svg",
+      "widthMm": 13,
+      "heightMm": 5.45,
+      "source": "USB 3.1 Front-Panel Internal Connector and Cable Rev. 1.1, Fig. 2-1",
+      "sourceUrl": "https://www.usb.org/sites/default/files/USB3p1_Front_Panel_CabCon_Implment_Doc_Rev1p1.pdf#page=6",
+      "fidelity": "drawing",
+      "caveat": "USB-IF Front-Panel Type-E Key-A 20-pin header for one front-panel USB Type-C port."
     }
   ],
   "gpmi-type-b": [
@@ -1087,6 +1599,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://www.hisilicon.com/cn/techtalk/gpmi",
       "fidelity": "estimated",
       "caveat": "Illustrative reversible Type-B envelope, dimensions and internal tongue estimated. Contact count and pin layout are unpublished."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/gpmi-type-b-pinout.svg",
+      "widthMm": 20,
+      "heightMm": 6,
+      "source": "HiSilicon GPMI overview and Type-B product imagery",
+      "sourceUrl": "https://www.hisilicon.com/cn/techtalk/gpmi",
+      "fidelity": "estimated",
+      "caveat": "Pin count and physical pinout are unpublished by SUCA/HiSilicon (carries up to 192 Gbps A/V+data and 480W power)."
     }
   ],
   "displayport": [
@@ -1108,6 +1631,16 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "heightMm": 4.66,
       "source": "VESA DisplayPort Standard 1.2, Fig. 4-26",
       "sourceUrl": "https://glenwing.github.io/docs/DP-1.2.pdf#page=408",
+      "fidelity": "drawing"
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/displayport-pinout.svg",
+      "widthMm": 16.1,
+      "heightMm": 4.76,
+      "source": "VESA DisplayPort Standard 1.2, Fig. 4-25",
+      "sourceUrl": "https://glenwing.github.io/docs/DP-1.2.pdf#page=407",
       "fidelity": "drawing"
     }
   ],
@@ -1133,6 +1666,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://cdsassets.apple.com/live/6GJYWVAV/user/ma1985_apple-magsafe-power-adapter-ug.pdf#page=1",
       "fidelity": "estimated",
       "caveat": "Five-contact magnetic interface. Mating-face outline, magnet geometry and contact spacing estimated from the connector family."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/magsafe-1-pinout.svg",
+      "widthMm": 12.8,
+      "heightMm": 5.25,
+      "source": "Apple MagSafe Power Adapter guide; third-party connector measurements",
+      "sourceUrl": "https://cdsassets.apple.com/live/6GJYWVAV/user/ma1985_apple-magsafe-power-adapter-ug.pdf#page=1",
+      "fidelity": "estimated",
+      "caveat": "Reversible 5-pin magnetic power connector; center pin carries 1-Wire adapter ID."
     }
   ],
   "magsafe-2": [
@@ -1157,6 +1701,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://cdsassets.apple.com/live/6GJYWVAV/user/locale/pl-pl/ma1986_apple-magsafe-2-power-adapter-ug.pdf#page=1",
       "fidelity": "estimated",
       "caveat": "Five-contact magnetic interface. Mating-face outline, magnet geometry and contact spacing estimated from the connector family."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/magsafe-2-pinout.svg",
+      "widthMm": 16.1,
+      "heightMm": 3.5,
+      "source": "Apple MagSafe 2 guide; third-party charging connector measurements",
+      "sourceUrl": "https://cdsassets.apple.com/live/6GJYWVAV/user/locale/pl-pl/ma1986_apple-magsafe-2-power-adapter-ug.pdf#page=1",
+      "fidelity": "estimated",
+      "caveat": "Wider, thinner reversible 5-pin magnetic power connector; center pin carries 1-Wire adapter ID."
     }
   ],
   "magsafe-3": [
@@ -1181,6 +1736,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://cdsassets.apple.com/live/6GJYWVAV/start/ma2038_macbook-pro-16inch-2021-qsg.pdf#page=2",
       "fidelity": "estimated",
       "caveat": "Five-contact magnetic interface. Mating-face outline, magnet geometry and contact spacing estimated from the connector family."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/magsafe-3-pinout.svg",
+      "widthMm": 17.8,
+      "heightMm": 3.3,
+      "source": "Apple MacBook Pro 2021 quick start guide; third-party MagSafe 3 measurements",
+      "sourceUrl": "https://cdsassets.apple.com/live/6GJYWVAV/start/ma2038_macbook-pro-16inch-2021-qsg.pdf#page=2",
+      "fidelity": "estimated",
+      "caveat": "Reversible 5-pin magnetic connector negotiating USB PD 3.1 (up to 28V / 140W) over the center control pin."
     }
   ],
   "samsung-18-pin": [
@@ -1205,6 +1771,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://altehandys.de/downloads/ser-man-sam-d500.pdf#page=27",
       "fidelity": "estimated",
       "caveat": "Representative 18-contact phone connector. Dimensions and keying estimated; variants exist."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/samsung-18-pin-pinout.svg",
+      "widthMm": 13,
+      "heightMm": 3.4,
+      "source": "Samsung D500 service manual; 18-pin phone pinouts",
+      "sourceUrl": "https://altehandys.de/downloads/ser-man-sam-d500.pdf#page=27",
+      "fidelity": "estimated",
+      "caveat": "Representative Samsung 18-pin layout (D500-era); exact assignments differed between phone models."
     }
   ],
   "samsung-24-pin": [
@@ -1229,6 +1806,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://www.slideserve.com/hien/tta-activities-on-standardization-of-integrated-i",
       "fidelity": "estimated",
       "caveat": "Estimated TTA-style Samsung plug; model-specific shell and contact pitch may differ."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/samsung-24-pin-pinout.svg",
+      "widthMm": 16.3,
+      "heightMm": 3,
+      "source": "Shared TTA 24-pin layout and Samsung phone pinouts",
+      "sourceUrl": "https://www.slideserve.com/hien/tta-activities-on-standardization-of-integrated-i",
+      "fidelity": "estimated",
+      "caveat": "Shares the Korean TTA 24-pin layout; some Samsung models assign vendor-specific accessory pins."
     }
   ],
   "pdmi": [
@@ -1253,6 +1841,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://en.wikipedia.org/wiki/PDMI",
       "fidelity": "estimated",
       "caveat": "Published nominal receptacle width and height; plug dimensions and thirty-contact placement estimated."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/pdmi-pinout.svg",
+      "widthMm": 22,
+      "heightMm": 2.5,
+      "source": "ANSI/CEA-2017-A preview and published approximate PDMI size",
+      "sourceUrl": "https://en.wikipedia.org/wiki/PDMI",
+      "fidelity": "estimated",
+      "caveat": "ANSI/CEA-2017-A 30-pin portable media interface combining 2-lane DisplayPort, USB 3.0, and power."
     }
   ],
   "supermhl": [
@@ -1277,6 +1876,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://www.mhltech.org/docs/superMHL_WhitePaper.pdf#page=7",
       "fidelity": "estimated",
       "caveat": "32 contacts and reversibility published; mating dimensions, contact grouping and pitch estimated."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/supermhl-pinout.svg",
+      "widthMm": 16,
+      "heightMm": 4.2,
+      "source": "MHL Consortium superMHL white paper, p. 7",
+      "sourceUrl": "https://www.mhltech.org/docs/superMHL_WhitePaper.pdf#page=7",
+      "fidelity": "estimated",
+      "caveat": "Reversible 32-pin schematic (6 A/V lanes, eCBUS, and up to 40W VBUS; exact physical pin map requires MHL spec)."
     }
   ],
   "motherboard-usb-type-e-key-b-header": [
@@ -1300,6 +1910,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://www.usb.org/sites/default/files/USB3p1_Front_Panel_CabCon_Implment_Doc_Rev1p1.pdf#page=11",
       "fidelity": "partial",
       "caveat": "Mating tongue and end posts only; the shell behind them is not drawn."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/motherboard-usb-type-e-key-b-header-pinout.svg",
+      "widthMm": 13,
+      "heightMm": 5.45,
+      "source": "USB 3.1 Front-Panel Internal Connector and Cable Rev. 1.1, Fig. 2-3",
+      "sourceUrl": "https://www.usb.org/sites/default/files/USB3p1_Front_Panel_CabCon_Implment_Doc_Rev1p1.pdf#page=8",
+      "fidelity": "drawing",
+      "caveat": "USB-IF Front-Panel Type-E Key-B 20-pin header for two Standard-A USB 3.1 ports."
     }
   ],
   "m12-usb": [
@@ -1324,6 +1945,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://www.we-online.com/components/products/datasheet/643612120305.pdf#page=1",
       "fidelity": "estimated",
       "caveat": "Nominal M12 × 1 coupling thread. Representative four-contact insert, contact pitch and key size are estimated; USB wiring varies."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/m12-usb-pinout.svg",
+      "widthMm": 12,
+      "heightMm": 12,
+      "source": "Würth Elektronik M12 A-coded USB application note and connector datasheets",
+      "sourceUrl": "https://www.we-online.com/components/products/datasheet/643362100405.pdf#page=1",
+      "fidelity": "estimated",
+      "caveat": "Representative 4-pin A-coded M12 USB 2.0 assignment; exact wiring varies by manufacturer."
     }
   ],
   "usb-pogo-magnetic": [
@@ -1347,6 +1979,17 @@ export const connectorDrawings: Readonly<Record<string, readonly ConnectorDrawin
       "sourceUrl": "https://www.farnell.com/datasheets/3703266.pdf#page=1",
       "fidelity": "partial",
       "caveat": "The body around the raised face is trimmed to an even border."
+    },
+    {
+      "kind": "pinout",
+      "label": "Pinout",
+      "path": "/images/connectors/generated/usb-pogo-magnetic-pinout.svg",
+      "widthMm": 25,
+      "heightMm": 7,
+      "source": "Multicomp Pro MP009322 / MP009335 datasheet, p. 2",
+      "sourceUrl": "https://www.farnell.com/datasheets/3703266.pdf#page=2",
+      "fidelity": "drawing",
+      "caveat": "Not standardized; pin order shown is for Multicomp Pro MP009322 / MP009335."
     }
   ]
 };
@@ -1909,7 +2552,7 @@ export const connectorDimensions: Readonly<Record<string, readonly ConnectorDime
       "basis": "mating-face",
       "status": "approximate",
       "source": "Apple iPhone 4/4s recycling guide; ELABGUY Apple 30-pin connector drawing",
-      "note": "Mating shell dimensions and contact positions estimated separately from the reported external cable body."
+      "note": "Single-row 30-contact strip along one face of the tongue; mating shell dimensions and contact pitch estimated separately from the reported external cable body."
     },
     {
       "kind": "plug",
@@ -2187,7 +2830,7 @@ export const connectorDimensions: Readonly<Record<string, readonly ConnectorDime
       "basis": "mating-face",
       "status": "approximate",
       "source": "Apple Accessory Design Guidelines and commonly reported Lightning blade dimensions",
-      "note": "Eight contacts on the facing side; the reversible plug has a second set of eight pads on its opposite face. Blade and receptacle geometry estimated."
+      "note": "Standard 8-contact single-sided receptacle (contacts along one wall); the 2015–2017 iPad Pro used a 16-contact double-sided receptacle for USB 3.0. Blade and receptacle geometry estimated."
     },
     {
       "kind": "plug",
@@ -2248,7 +2891,7 @@ export const connectorDimensions: Readonly<Record<string, readonly ConnectorDime
       "basis": "mating-face",
       "status": "approximate",
       "source": "Surface Pro 3 dock teardown (40-position Surflink); Surface Dock 2 product FAQ",
-      "note": "Dock connector shown with forty contact positions; charging-only cable may populate twelve. Mating tab size and contact layout estimated separately from cable drum dimensions."
+      "note": "Reversible 40-contact slot receptacle (20 contacts along top and bottom walls) mating with a solid double-sided blade plug; charging-only cables may populate 12 contacts. Dimensions and pitch estimated."
     },
     {
       "kind": "plug",

@@ -38,7 +38,7 @@ export default function IntroSection() {
       <IntroRow
         icon={Zap}
         title="Power protocols"
-        body="The protocol that determines the supported charging speed of Voltage (V) and Amperage (A). A charger and device must share a protocol to charge faster than the 5V x 1A AKA the 5 Watt (W) USB default."
+        body="The protocol that determines the supported charging speed of Voltage (V) and Amperage (A). A charger and device must share a protocol to charge faster than the USB default of 5 V × 500 mA (2.5 W for USB 2.0) or 5 V × 900 mA (4.5 W for USB 3.x)."
       />
       <IntroRow
         icon={Tv}

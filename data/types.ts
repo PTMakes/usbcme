@@ -1,8 +1,9 @@
 export interface Connector {
   readonly id: string;
   readonly name: string;
+  readonly family: string;
+  readonly sortOrder: number;
   readonly yearCreated: string; // "2004", "c. 2004" or "Varies"
-  readonly color: string; // CSS hex, e.g. "#00D4FF"
 }
 
 /**
@@ -39,7 +40,7 @@ export interface ConnectorDimension {
 }
 
 export interface ConnectorDrawing {
-  readonly kind: 'plug' | 'receptacle';
+  readonly kind: 'plug' | 'receptacle' | 'pinout';
   readonly label: string;
   readonly path: string;
   readonly widthMm: number;
@@ -75,15 +76,14 @@ export interface PowerProtocol {
   readonly citation?: SpecCitation;
   readonly year: string;
   readonly protocol: string;
+  readonly family: string;
+  readonly sortOrder: number;
   readonly vendor: string;
   readonly voltages: string;
   readonly maxAmperage: string;
   /** Set when the limit is not max voltage × max current, or V/A are not published. */
   readonly maxWatts?: number | null;
-  /** Supporting specification or product documentation. */
-  readonly source?: string;
   readonly compatibleConnectors: Connector[];
-  readonly color: string; // CSS hex
 }
 
 export interface AlternativeMode {
