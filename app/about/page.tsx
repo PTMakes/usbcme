@@ -10,17 +10,13 @@ export default function AboutPage() {
           It also has a shop for future custom high quality and unique USB-C to *XYZ* adapters
         </p>
         <p className="text-data text-soft max-w-3xl">
-          All specs are from the USB-IF Organization.
-          A zip of USB research resources is available{' '}
-          <a href="https://storage.usbcme.com/usb-resources.zip" className="text-accent hover:underline">
-            here
-          </a>
-          .
+          Specs come from the USB-IF and each connector&apos;s owner where they are public, and otherwise from
+          manufacturer datasheets or independent references. Every connector links to its documentation.
         </p>
         <p className="text-data text-soft max-w-2xl">
-          Images are self created and from{' '}
+          Plug and receptacle drawings are generated from published dimensions. Other images are self created and from{' '}
           <a href="https://en.wikipedia.org/wiki/USB" className="text-accent hover:underline" target="_blank" rel="noopener noreferrer">
-            Wikipedia's USB Page
+            Wikipedia&apos;s USB Page
           </a>
           .
         </p>

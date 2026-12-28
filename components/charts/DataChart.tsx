@@ -5,12 +5,12 @@ import { dataProtocols, proprietaryDataProtocols } from '@/data/dataProtocols';
 import { alternativeModes } from '@/data/alternativeModes';
 import type { DataProtocol, AlternativeMode } from '@/data/types';
 import { parseSpeedGbps } from '@/lib/parsers';
-import { useSortableTable } from '@/lib/sort';
+import { compareYears, useSortableTable } from '@/lib/sort';
 import HeaderRow from '@/components/primitives/HeaderRow';
 import MiniBar from '@/components/primitives/MiniBar';
 import ChartDataRow from '@/components/primitives/ChartDataRow';
 import CollapsibleSubSection from '@/components/primitives/CollapsibleSubSection';
-import ImagePreviewModal from '@/components/primitives/ImagePreviewModal';
+import ImagePreviewModal, { type ImageView } from '@/components/primitives/ImagePreviewModal';
 
 const DATA_COLUMNS = ['Year', 'Marketing', 'Protocol', 'Max Speed', 'Compatible Connectors'];
 const ALT_COLUMNS = ['Year', 'Protocol', 'Max Speed', 'Differences From Standard'];
@@ -19,13 +19,7 @@ function Divider() {
   return <div className="h-px bg-divider" />;
 }
 
-interface ModalState {
-  imagePath: string;
-  name: string;
-  author: string;
-  license: string;
-  sourceUrl: string;
-}
+type ModalState = ImageView & { name: string };
 
 function logScale(items: DataProtocol[] | AlternativeMode[], getSpeed: (x: DataProtocol | AlternativeMode) => number) {
   const speeds = items.map(getSpeed);
@@ -52,11 +46,13 @@ function DataRow({
 
       {/* Marketing icon + name */}
       <div className="w-[220px] shrink-0 flex items-center gap-2">
+        {spec.marketingIcon && (
         <button
           onClick={() =>
             onImageClick({
               imagePath: spec.marketingIcon,
               name: spec.marketingName,
+              label: 'Logo',
               author: spec.marketingIconAuthor,
               license: spec.marketingIconLicense,
               sourceUrl: spec.marketingIconSource,
@@ -66,6 +62,7 @@ function DataRow({
         >
           <img src={spec.marketingIcon} alt={spec.marketingName} className="w-full h-full object-contain" />
         </button>
+        )}
         <span className="text-data font-semibold text-main">{spec.marketingName}</span>
       </div>
 
@@ -113,7 +110,7 @@ export default function DataChart() {
   const sorted = [...dataProtocols].sort((a, b) => {
     let cmp = 0;
     switch (sort.column) {
-      case 0: cmp = a.year.localeCompare(b.year); break;
+      case 0: cmp = compareYears(a.year, b.year); break;
       case 1: cmp = a.marketingName.localeCompare(b.marketingName); break;
       case 2: cmp = a.protocol.localeCompare(b.protocol); break;
       case 3: cmp = parseSpeedGbps(a.maxDataSpeed) - parseSpeedGbps(b.maxDataSpeed); break;
@@ -131,7 +128,7 @@ export default function DataChart() {
   const sortedProp = [...proprietaryDataProtocols].sort((a, b) => {
     let cmp = 0;
     switch (propSort.column) {
-      case 0: cmp = a.year.localeCompare(b.year); break;
+      case 0: cmp = compareYears(a.year, b.year); break;
       case 1: cmp = a.marketingName.localeCompare(b.marketingName); break;
       case 2: cmp = a.protocol.localeCompare(b.protocol); break;
       case 3: cmp = parseSpeedGbps(a.maxDataSpeed) - parseSpeedGbps(b.maxDataSpeed); break;
@@ -145,7 +142,7 @@ export default function DataChart() {
   const sortedAlt = [...alternativeModes].sort((a, b) => {
     let cmp = 0;
     switch (altSort.column) {
-      case 0: cmp = a.year.localeCompare(b.year); break;
+      case 0: cmp = compareYears(a.year, b.year); break;
       case 1: cmp = a.name.localeCompare(b.name); break;
       case 2: cmp = parseSpeedGbps(a.maxSpeed) - parseSpeedGbps(b.maxSpeed); break;
       case 3: cmp = a.differencesFromStandard.localeCompare(b.differencesFromStandard); break;
@@ -170,7 +167,7 @@ export default function DataChart() {
         />
         <Divider />
         {sorted.map((s, i) => (
-          <div key={s.protocol + s.year}>
+          <div key={s.marketingName + s.protocol + s.year}>
             <DataRow spec={s} barRatio={logMax > 0 ? stdLogSpeeds[i] / logMax : 0} onImageClick={setModal} hiddenColumns={hiddenColumns} />
             {i < sorted.length - 1 && <Divider />}
           </div>
@@ -194,7 +191,7 @@ export default function DataChart() {
             const speed = parseSpeedGbps(s.maxDataSpeed);
             const logSpeed = speed > 0 ? Math.log(speed + 1) : 0;
             return (
-              <div key={s.protocol + s.year}>
+              <div key={s.marketingName + s.protocol + s.year}>
                 <DataRow spec={s} barRatio={logMax > 0 ? logSpeed / logMax : 0} onImageClick={setModal} hiddenColumns={hiddenColumns} />
                 {i < sortedProp.length - 1 && <Divider />}
               </div>
@@ -235,15 +232,7 @@ export default function DataChart() {
       </div>
 
       {modal && (
-        <ImagePreviewModal
-          open={true}
-          onClose={() => setModal(null)}
-          imagePath={modal.imagePath}
-          name={modal.name}
-          author={modal.author}
-          license={modal.license}
-          sourceUrl={modal.sourceUrl}
-        />
+        <ImagePreviewModal name={modal.name} views={[modal]} onClose={() => setModal(null)} />
       )}
     </div>
   );

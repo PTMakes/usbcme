@@ -1,5 +1,5 @@
 const entries = [
-  { abbrev: 'Gbps', full: 'Gigabits per second', description: 'Data-transfer speed. 1 Gbps = 1,000 Mbps = 1 billion bits/s.' },
+  { abbrev: 'Gbps', full: 'Gigabits per second', description: 'Data-transfer speed. 1 Gbps = 125 MegaBytes/s' },
   { abbrev: 'Mbps', full: 'Megabits per second', description: 'Data-transfer speed. 1 Mbps = 1,000 Kbps.' },
   { abbrev: 'W', full: 'Watts', description: 'Power. Equal to Volts × Amps. Higher wattage = faster charging.' },
   { abbrev: 'V', full: 'Volts', description: 'Electrical potential. USB default is 5 V; USB PD can negotiate up to 48 V (EPR).' },

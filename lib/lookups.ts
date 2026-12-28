@@ -1,6 +1,6 @@
 import type { Connector, DataProtocol, PowerProtocol, AlternativeMode } from '@/data/types';
-import { dataProtocols } from '@/data/dataProtocols';
-import { powerProtocols } from '@/data/powerProtocols';
+import { dataProtocols, proprietaryDataProtocols } from '@/data/dataProtocols';
+import { powerProtocols, proprietaryPowerProtocols } from '@/data/powerProtocols';
 import { alternativeModes } from '@/data/alternativeModes';
 
 /** Returns the highest-generation DataProtocol that supports this connector. */
@@ -29,6 +29,16 @@ export function maxPdSpecFor(conn: Connector): PowerProtocol | undefined {
 /** Returns all standard PowerProtocols that support this connector. */
 export function allPdSpecsFor(conn: Connector): PowerProtocol[] {
   return powerProtocols.filter((s) => s.compatibleConnectors.includes(conn));
+}
+
+/** Returns all proprietary DataProtocols that support this connector. */
+export function allProprietaryDataSpecsFor(conn: Connector): DataProtocol[] {
+  return proprietaryDataProtocols.filter((s) => s.compatibleConnectors.includes(conn));
+}
+
+/** Returns all proprietary PowerProtocols that support this connector. */
+export function allProprietaryPdSpecsFor(conn: Connector): PowerProtocol[] {
+  return proprietaryPowerProtocols.filter((s) => s.compatibleConnectors.includes(conn));
 }
 
 /** Returns all AlternativeModes for this connector. All alt modes are USB Type-C only. */
