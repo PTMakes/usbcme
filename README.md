@@ -6,15 +6,15 @@ A fast, scannable reference for USB standards — connectors, data protocols, an
 
 ## Sources
 
-Every connector links to its documentation in the table: official specifications where they are public,
-otherwise a manufacturer datasheet or an independent reference. The links live in `data/connectorDetails.ts`.
+Every connector links to its documentation in its image popup: official specifications where they are public,
+otherwise a manufacturer datasheet or an independent reference. PDF links open at the connector’s relevant page, with separate receptacle and plug drawings when available. Web references supplement PDFs where they provide additional information. The links live in `data/connectorDetails.ts`.
 
 Other images are self created and from Wikipedia:  
 https://en.wikipedia.org/wiki/USB
 
 ## Connector drawings
 
-Plug and receptacle drawings are generated from published dimensions, in millimetres:
+Plug and receptacle drawings are generated in millimetres from published dimensions or explicitly labeled estimates:
 
 - `lib/connector-art/` holds the geometry and the SVG renderer
 - `npm run generate-art` writes the SVGs and `data/connectorDrawings.generated.ts`
@@ -26,8 +26,7 @@ The generated TypeScript manifest also exports `connectorDimensions`, covering a
 catalog entries and both mating sides. Supplemental measurements live in
 `data/connectorDimensions.ts`. Dimensions distinguish the mating face, connector
 body, contact span and coupling thread. Approximate values are identified and
-unavailable or inapplicable measurements have an explicit status. Connectors
-without sufficient mechanical evidence may have dimension records without SVGs.
+inapplicable measurements have an explicit status. Every applicable mating side has an SVG. Estimated drawings are schematic and carry their source and caveat.
 
 ## Stack
 

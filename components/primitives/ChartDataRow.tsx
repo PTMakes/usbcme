@@ -4,9 +4,9 @@ interface ChartDataRowProps {
   name: string;
   subtitle?: string;
   year: string;
-  valueText: string;
+  valueText: React.ReactNode;
   barRatio: number;
-  extraText?: string;
+  extraText?: React.ReactNode;
   col4?: React.ReactNode;
   col5?: React.ReactNode;
   /** Width of the name column in px. Default 220. */

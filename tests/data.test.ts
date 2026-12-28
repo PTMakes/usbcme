@@ -28,7 +28,7 @@ registerHooks({
 
 const { connectors, proprietaryConnectors } = await import('../data/connectors.ts');
 const { connectorDetails } = await import('../data/connectorDetails.ts');
-const { connectorDimensions } = await import('../data/connectorDrawings.generated.ts');
+const { connectorDimensions, connectorDrawings } = await import('../data/connectorDrawings.generated.ts');
 const lookups = await import('../lib/lookups.ts');
 const { describePower, protocolWatts } = await import('../lib/power.ts');
 const { compareYears } = await import('../lib/sort.ts');
@@ -54,7 +54,11 @@ test('connector ids are unique', () => {
 test('every connector has documentation, and nothing else does', () => {
   assert.deepEqual(Object.keys(connectorDetails).sort(), all.map((c) => c.id).sort());
   for (const { docs } of Object.values(connectorDetails)) {
-    for (const d of docs) assert.match(d.url, /^https?:\/\/\S+$/);
+    assert.match(docs[0].url, /#page=[1-9]\d*$/, docs[0].label);
+    for (const d of docs) {
+      assert.match(d.url, /^https?:\/\/\S+$/);
+      if (/\.pdf(?:#|\?|$)/i.test(d.url)) assert.match(d.url, /#page=[1-9]\d*$/, d.label);
+    }
   }
 });
 
@@ -77,10 +81,26 @@ test('all connectors have explicit plug and receptacle dimension records', () =>
   }
 });
 
-test('every referenced image exists', () => {
+test('every applicable connector side has a generated drawing', () => {
   for (const c of all) {
-    if (c.imagePath) assert.ok(existsSync(new URL(`public${c.imagePath}`, root)), c.imagePath);
+    const sides = connectorDimensions[c.id].filter((d) => d.status !== 'not-applicable');
+    const drawings = connectorDrawings[c.id];
+    assert.deepEqual(drawings.map((d) => d.kind), sides.map((d) => d.kind), c.id);
+    for (const d of drawings) {
+      assert.ok(existsSync(new URL(`public${d.path}`, root)), d.path);
+      assert.match(d.sourceUrl, /^https?:\/\/\S+$/, d.path);
+      if (d.fidelity === 'estimated') assert.ok(d.caveat, d.path);
+    }
   }
+});
+
+
+test('drawing links point directly to their mating-side sources', () => {
+  const drawings = connectorDrawings['usb-type-a-2'];
+  assert.equal(drawings[0].sourceUrl, connectorDetails['usb-type-a-2'].docs[0].url);
+  assert.equal(drawings[1].sourceUrl, connectorDetails['usb-type-a-2'].docs[1].url);
+  assert.match(connectorDrawings['usb-pd-micro'][1].sourceUrl, /Micro-USB_1_01\.pdf#page=20$/);
+  assert.match(connectorDrawings['motorola-emu'][1].sourceUrl, /ecn1-usb20-miniB-revd\.pdf#page=25$/);
 });
 
 test('generated drawings are up to date', () => {

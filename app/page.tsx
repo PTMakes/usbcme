@@ -1,3 +1,4 @@
+import { DocumentationProvider } from '@/components/primitives/DocumentationLink';
 import SectionCard from '@/components/primitives/SectionCard';
 import IntroSection from '@/components/page-sections/IntroSection';
 import GlossarySection from '@/components/page-sections/GlossarySection';
@@ -7,6 +8,7 @@ import PowerChart from '@/components/charts/PowerChart';
 
 export default function Home() {
   return (
+    <DocumentationProvider>
     <main className="max-w-8xl mx-auto px-2 py-6 space-y-4">
       <h1 className="text-lg font-bold tracking-[3px] text-accent uppercase mb-2">
         USB Standards
@@ -32,5 +34,6 @@ export default function Home() {
         <PowerChart />
       </SectionCard>
     </main>
+    </DocumentationProvider>
   );
 }

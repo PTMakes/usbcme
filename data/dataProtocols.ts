@@ -1,3 +1,4 @@
+import { cite, connectorCitation, dpSpeed, gpmi, thunderbolt, usb2Speed, usb3Speed, usb4Speed } from './specCitations';
 import type { DataProtocol } from './types';
 import {
   usbTypeA1, usbTypeB1, usbTypeA2, usbTypeB2, usbMiniA2, usbMiniB2,
@@ -24,6 +25,7 @@ const usb3Connectors = [
 // ─── Standard Data Protocols ──────────────────────────────────────────────────
 
 export const usb1_0_LowSpeed = {
+  citation: usb2Speed,
   year: '1996',
   marketingIcon: '/images/data-protocols/Basic-Speed.svg',
   marketingIconAuthor: 'USB Implementers Forum',
@@ -37,6 +39,7 @@ export const usb1_0_LowSpeed = {
 } as const satisfies DataProtocol;
 
 export const usb1_0_FullSpeed = {
+  citation: usb2Speed,
   year: '1996',
   marketingIcon: '/images/data-protocols/Basic-Speed.svg',
   marketingIconAuthor: 'USB Implementers Forum',
@@ -50,6 +53,7 @@ export const usb1_0_FullSpeed = {
 } as const satisfies DataProtocol;
 
 export const usb1_1_LowSpeed = {
+  citation: usb2Speed,
   year: '1998',
   marketingIcon: '/images/data-protocols/Basic-Speed.svg',
   marketingIconAuthor: 'USB Implementers Forum',
@@ -63,6 +67,7 @@ export const usb1_1_LowSpeed = {
 } as const satisfies DataProtocol;
 
 export const usb1_1_FullSpeed = {
+  citation: usb2Speed,
   year: '1998',
   marketingIcon: '/images/data-protocols/Basic-Speed.svg',
   marketingIconAuthor: 'USB Implementers Forum',
@@ -76,6 +81,7 @@ export const usb1_1_FullSpeed = {
 } as const satisfies DataProtocol;
 
 export const usb2_0 = {
+  citation: usb2Speed,
   year: '2000',
   marketingIcon: '/images/data-protocols/High-Speed.svg',
   marketingIconAuthor: 'USB Implementers Forum',
@@ -94,6 +100,7 @@ export const usb2_0 = {
 } as const satisfies DataProtocol;
 
 export const usb3_2_Gen1x1 = {
+  citation: usb3Speed,
   year: '2008',
   marketingIcon: '/images/data-protocols/USB_5Gbps.svg',
   marketingIconAuthor: 'Megamasterbloc',
@@ -107,6 +114,7 @@ export const usb3_2_Gen1x1 = {
 } as const satisfies DataProtocol;
 
 export const usb3_2_Gen2x1 = {
+  citation: usb3Speed,
   year: '2013',
   marketingIcon: '/images/data-protocols/USB_10Gbps.svg',
   marketingIconAuthor: 'Megamasterbloc',
@@ -120,6 +128,7 @@ export const usb3_2_Gen2x1 = {
 } as const satisfies DataProtocol;
 
 export const usb3_2_Gen1x2 = {
+  citation: usb3Speed,
   year: '2017',
   marketingIcon: '/images/data-protocols/USB_10Gbps.svg',
   marketingIconAuthor: 'Megamasterbloc',
@@ -133,6 +142,7 @@ export const usb3_2_Gen1x2 = {
 } as const satisfies DataProtocol;
 
 export const usb3_2_Gen2x2 = {
+  citation: usb3Speed,
   year: '2017',
   marketingIcon: '/images/data-protocols/USB_20Gbps.svg',
   marketingIconAuthor: 'Megamasterbloc',
@@ -146,6 +156,7 @@ export const usb3_2_Gen2x2 = {
 } as const satisfies DataProtocol;
 
 export const usb4_Gen2x1 = {
+  citation: usb4Speed,
   year: '2019',
   marketingIcon: '/images/data-protocols/USB_10Gbps.svg',
   marketingIconAuthor: 'Megamasterbloc',
@@ -159,6 +170,7 @@ export const usb4_Gen2x1 = {
 } as const satisfies DataProtocol;
 
 export const usb4_Gen2x2 = {
+  citation: usb4Speed,
   year: '2019',
   marketingIcon: '/images/data-protocols/USB_20Gbps.svg',
   marketingIconAuthor: 'Megamasterbloc',
@@ -172,6 +184,7 @@ export const usb4_Gen2x2 = {
 } as const satisfies DataProtocol;
 
 export const usb4_Gen3x1 = {
+  citation: usb4Speed,
   year: '2019',
   marketingIcon: '/images/data-protocols/USB_20Gbps.svg',
   marketingIconAuthor: 'Megamasterbloc',
@@ -185,6 +198,7 @@ export const usb4_Gen3x1 = {
 } as const satisfies DataProtocol;
 
 export const usb4_Gen3x2 = {
+  citation: usb4Speed,
   year: '2019',
   marketingIcon: '/images/data-protocols/USB_40Gbps.svg',
   marketingIconAuthor: 'Megamasterbloc',
@@ -198,6 +212,7 @@ export const usb4_Gen3x2 = {
 } as const satisfies DataProtocol;
 
 export const usb4_Gen4x2 = {
+  citation: usb4Speed,
   year: '2022',
   marketingIcon: '/images/data-protocols/USB_80Gbps.svg',
   marketingIconAuthor: 'Megamasterbloc',
@@ -213,6 +228,7 @@ export const usb4_Gen4x2 = {
 // ─── Proprietary Data Protocols ───────────────────────────────────────────────
 
 export const thunderbolt_1 = {
+  citation: thunderbolt,
   year: '2011',
   marketingIcon: '/images/data-protocols/Thunderbolt_Symbol.svg',
   marketingIconAuthor: 'Apple, Inc.',
@@ -226,6 +242,7 @@ export const thunderbolt_1 = {
 } as const satisfies DataProtocol;
 
 export const thunderbolt_2 = {
+  citation: thunderbolt,
   year: '2013',
   marketingIcon: '/images/data-protocols/Thunderbolt_Symbol.svg',
   marketingIconAuthor: 'Apple, Inc.',
@@ -239,6 +256,7 @@ export const thunderbolt_2 = {
 } as const satisfies DataProtocol;
 
 export const thunderbolt_3 = {
+  citation: thunderbolt,
   year: '2015',
   marketingIcon: '/images/data-protocols/Thunderbolt_Symbol.svg',
   marketingIconAuthor: 'Apple, Inc.',
@@ -252,6 +270,7 @@ export const thunderbolt_3 = {
 } as const satisfies DataProtocol;
 
 export const thunderbolt_4 = {
+  citation: thunderbolt,
   year: '2020',
   marketingIcon: '/images/data-protocols/Thunderbolt_Symbol.svg',
   marketingIconAuthor: 'Apple, Inc.',
@@ -265,6 +284,7 @@ export const thunderbolt_4 = {
 } as const satisfies DataProtocol;
 
 export const thunderbolt_5 = {
+  citation: thunderbolt,
   year: '2023',
   marketingIcon: '/images/data-protocols/Thunderbolt_Symbol.svg',
   marketingIconAuthor: 'Apple, Inc.',
@@ -280,6 +300,7 @@ export const thunderbolt_5 = {
 // ─── Proprietary Connector Data Protocols ─────────────────────────────────────
 
 export const prop_mbUsb11Header = {
+  citation: connectorCitation(motherboardUsb11Header),
   year: 'c. 1997',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -293,6 +314,7 @@ export const prop_mbUsb11Header = {
 } as const satisfies DataProtocol;
 
 export const prop_poweredUsb = {
+  citation: connectorCitation(poweredUsb),
   year: '1998',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -306,6 +328,7 @@ export const prop_poweredUsb = {
 } as const satisfies DataProtocol;
 
 export const prop_mbUsb2Header = {
+  citation: connectorCitation(motherboardUsb2Header),
   year: '2000',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -319,6 +342,7 @@ export const prop_mbUsb2Header = {
 } as const satisfies DataProtocol;
 
 export const prop_tta24Pin = {
+  citation: connectorCitation(tta24Pin),
   year: '2001',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -332,6 +356,7 @@ export const prop_tta24Pin = {
 } as const satisfies DataProtocol;
 
 export const prop_palmUniversal = {
+  citation: connectorCitation(palmUniversalConnector),
   year: '2001',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -345,12 +370,13 @@ export const prop_palmUniversal = {
 } as const satisfies DataProtocol;
 
 export const prop_xboxController = {
+  citation: connectorCitation(xboxControllerPort),
   year: '2001',
   marketingIcon: '',
   marketingIconAuthor: '',
   marketingIconLicense: '',
   marketingIconSource: '',
-  marketingName: 'Xbox Controller Port',
+  marketingName: 'Xbox Controller Receptacle',
   protocol: 'USB 1.1 Full-Speed',
   organization: 'Microsoft',
   compatibleConnectors: [xboxControllerPort],
@@ -358,6 +384,7 @@ export const prop_xboxController = {
 } as const satisfies DataProtocol;
 
 export const prop_nokiaPopPort = {
+  citation: cite('Nokia 9300 service manual — USB interface', 'https://www.edn.com/wp-content/uploads/2008/09/nokia-9300-bb.pdf#page=24'),
   year: '2002',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -371,6 +398,7 @@ export const prop_nokiaPopPort = {
 } as const satisfies DataProtocol;
 
 export const prop_appleDock30Pin = {
+  citation: connectorCitation(appleDock30Pin),
   year: '2003',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -384,6 +412,7 @@ export const prop_appleDock30Pin = {
 } as const satisfies DataProtocol;
 
 export const prop_nikonUcE6 = {
+  citation: cite('Nedis camera cable — specifications', 'https://media.distrelec.com/Web/Downloads/_t/ds/Nedis-CCGP60810BK20_eng_tds.pdf#page=1'),
   year: '2003',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -397,6 +426,7 @@ export const prop_nikonUcE6 = {
 } as const satisfies DataProtocol;
 
 export const prop_motorolaEmu = {
+  citation: connectorCitation(motorolaEmu),
   year: 'c. 2004',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -410,6 +440,7 @@ export const prop_motorolaEmu = {
 } as const satisfies DataProtocol;
 
 export const prop_palmMulti = {
+  citation: connectorCitation(palmMultiConnector),
   year: '2004',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -423,6 +454,7 @@ export const prop_palmMulti = {
 } as const satisfies DataProtocol;
 
 export const prop_seFastPort = {
+  citation: connectorCitation(sonyEricssonFastPort),
   year: '2005',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -436,6 +468,7 @@ export const prop_seFastPort = {
 } as const satisfies DataProtocol;
 
 export const prop_lg18Pin = {
+  citation: connectorCitation(lg18Pin),
   year: 'c. 2006',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -449,6 +482,7 @@ export const prop_lg18Pin = {
 } as const satisfies DataProtocol;
 
 export const prop_samsung20Pin = {
+  citation: connectorCitation(samsung20Pin),
   year: 'c. 2005',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -462,6 +496,7 @@ export const prop_samsung20Pin = {
 } as const satisfies DataProtocol;
 
 export const prop_xbox360Breakaway = {
+  citation: connectorCitation(xbox360Breakaway),
   year: '2005',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -475,6 +510,7 @@ export const prop_xbox360Breakaway = {
 } as const satisfies DataProtocol;
 
 export const prop_htcExtUsb = {
+  citation: connectorCitation(htcExtUsb),
   year: '2006',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -488,6 +524,7 @@ export const prop_htcExtUsb = {
 } as const satisfies DataProtocol;
 
 export const prop_eSataP = {
+  citation: connectorCitation(eSataP),
   year: '2008',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -501,6 +538,7 @@ export const prop_eSataP = {
 } as const satisfies DataProtocol;
 
 export const prop_olympus12Pin = {
+  citation: connectorCitation(olympus12Pin),
   year: 'c. 2004',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -514,6 +552,7 @@ export const prop_olympus12Pin = {
 } as const satisfies DataProtocol;
 
 export const prop_mbUsb3Header = {
+  citation: connectorCitation(motherboardUsb3Header),
   year: '2010',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -527,6 +566,7 @@ export const prop_mbUsb3Header = {
 } as const satisfies DataProtocol;
 
 export const prop_galaxyTab30Pin = {
+  citation: connectorCitation(samsungGalaxyTab30Pin),
   year: '2010',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -540,6 +580,7 @@ export const prop_galaxyTab30Pin = {
 } as const satisfies DataProtocol;
 
 export const prop_lightning = {
+  citation: connectorCitation(appleLightning),
   year: '2012',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -553,6 +594,7 @@ export const prop_lightning = {
 } as const satisfies DataProtocol;
 
 export const prop_samsung11Pin = {
+  citation: connectorCitation(samsung11PinMicroUsb),
   year: '2012',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -566,6 +608,7 @@ export const prop_samsung11Pin = {
 } as const satisfies DataProtocol;
 
 export const prop_sonyMulti = {
+  citation: connectorCitation(sonyMultiPort),
   year: 'c. 2013',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -579,6 +622,7 @@ export const prop_sonyMulti = {
 } as const satisfies DataProtocol;
 
 export const prop_surfaceConnect = {
+  citation: cite('Microsoft Surface Dock 2 — specifications', 'https://learn.microsoft.com/en-us/surface/surface-dock2-overview'),
   year: '2014',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -592,6 +636,7 @@ export const prop_surfaceConnect = {
 } as const satisfies DataProtocol;
 
 export const prop_smartConnector = {
+  citation: connectorCitation(appleSmartConnector),
   year: '2015',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -605,6 +650,7 @@ export const prop_smartConnector = {
 } as const satisfies DataProtocol;
 
 export const prop_mbTypeEHeader = {
+  citation: connectorCitation(motherboardUsbTypeEHeader),
   year: '2017',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -618,6 +664,7 @@ export const prop_mbTypeEHeader = {
 } as const satisfies DataProtocol;
 
 export const prop_gpmiTypeB = {
+  citation: gpmi,
   year: '2025',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -631,6 +678,7 @@ export const prop_gpmiTypeB = {
 } as const satisfies DataProtocol;
 
 export const prop_displayPort = {
+  citation: dpSpeed,
   year: '2006',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -644,6 +692,7 @@ export const prop_displayPort = {
 } as const satisfies DataProtocol;
 
 export const prop_samsung18Pin = {
+  citation: connectorCitation(samsung18Pin),
   year: 'c. 2001',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -657,6 +706,7 @@ export const prop_samsung18Pin = {
 } as const satisfies DataProtocol;
 
 export const prop_samsung24Pin = {
+  citation: connectorCitation(samsung24Pin),
   year: 'c. 2003',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -670,6 +720,7 @@ export const prop_samsung24Pin = {
 } as const satisfies DataProtocol;
 
 export const prop_pdmi = {
+  citation: connectorCitation(pdmi),
   year: '2010',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -683,6 +734,7 @@ export const prop_pdmi = {
 } as const satisfies DataProtocol;
 
 export const prop_superMhl = {
+  citation: connectorCitation(superMhl),
   year: '2015',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -696,19 +748,21 @@ export const prop_superMhl = {
 } as const satisfies DataProtocol;
 
 export const prop_mbTypeEKeyBHeader = {
+  citation: connectorCitation(motherboardUsbTypeEKeyBHeader),
   year: '2017',
   marketingIcon: '',
   marketingIconAuthor: '',
   marketingIconLicense: '',
   marketingIconSource: '',
   marketingName: 'USB Type-E Header (Key-B)',
-  protocol: 'USB 3.1 Gen 2, two Standard-A ports',
+  protocol: 'USB 3.1 Gen 2, two Standard-A receptacles',
   organization: 'USB-IF',
   compatibleConnectors: [motherboardUsbTypeEKeyBHeader],
-  maxDataSpeed: '10 Gbps per port',
+  maxDataSpeed: '10 Gbps per receptacle',
 } as const satisfies DataProtocol;
 
 export const prop_m12Usb = {
+  citation: connectorCitation(m12Usb),
   year: 'Varies',
   marketingIcon: '',
   marketingIconAuthor: '',
@@ -722,6 +776,7 @@ export const prop_m12Usb = {
 } as const satisfies DataProtocol;
 
 export const prop_usbPogo = {
+  citation: connectorCitation(usbPogoMagnetic),
   year: 'Varies',
   marketingIcon: '',
   marketingIconAuthor: '',

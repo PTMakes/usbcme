@@ -1,5 +1,7 @@
 'use client';
 
+import DocumentationLink from '@/components/primitives/DocumentationLink';
+
 import { useState } from 'react';
 import { dataProtocols, proprietaryDataProtocols } from '@/data/dataProtocols';
 import { alternativeModes } from '@/data/alternativeModes';
@@ -74,7 +76,7 @@ function DataRow({
 
       {/* Speed + bar */}
       <div className="flex-1 min-w-0">
-        <div className="text-data text-soft">{spec.maxDataSpeed}</div>
+        <div className="text-data text-soft"><DocumentationLink citation={spec.citation}>{spec.maxDataSpeed}</DocumentationLink></div>
         <div className="mt-1.5"><MiniBar ratio={barRatio} /></div>
       </div>
 
@@ -219,7 +221,7 @@ export default function DataChart() {
                   name={s.name}
                   subtitle={s.organization}
                   year={s.year}
-                  valueText={s.maxSpeed}
+                  valueText={<DocumentationLink citation={s.citation}>{s.maxSpeed}</DocumentationLink>}
                   barRatio={logMax > 0 ? logSpeed / logMax : 0}
                   extraText={s.differencesFromStandard}
                   nameColWidth={200}

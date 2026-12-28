@@ -2,10 +2,6 @@ export interface Connector {
   readonly id: string;
   readonly name: string;
   readonly yearCreated: string; // "2004", "c. 2004" or "Varies"
-  readonly imagePath?: string;
-  readonly imageAuthor?: string;
-  readonly imageLicense?: string;
-  readonly imageSource?: string;
   readonly color: string; // CSS hex, e.g. "#00D4FF"
 }
 
@@ -49,10 +45,19 @@ export interface ConnectorDrawing {
   readonly widthMm: number;
   readonly heightMm: number;
   readonly source: string;
+  readonly sourceUrl: string;
+  readonly fidelity: 'drawing' | 'partial' | 'estimated';
   readonly caveat?: string;
 }
 
+export interface SpecCitation {
+  readonly label: string;
+  readonly url: string;
+  readonly note?: string;
+}
+
 export interface DataProtocol {
+  readonly citation?: SpecCitation;
   readonly year: string;
   readonly marketingIcon: string;
   readonly marketingIconAuthor: string;
@@ -67,6 +72,7 @@ export interface DataProtocol {
 
 // Unified type for both standard and proprietary power protocols
 export interface PowerProtocol {
+  readonly citation?: SpecCitation;
   readonly year: string;
   readonly protocol: string;
   readonly vendor: string;
@@ -81,6 +87,7 @@ export interface PowerProtocol {
 }
 
 export interface AlternativeMode {
+  readonly citation?: SpecCitation;
   readonly name: string;
   readonly organization: string;
   readonly year: string;

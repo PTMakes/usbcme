@@ -14,7 +14,7 @@ export default function AboutPage() {
           manufacturer datasheets or independent references. Every connector links to its documentation.
         </p>
         <p className="text-data text-soft max-w-2xl">
-          Plug and receptacle drawings are generated from published dimensions. Other images are self created and from{' '}
+          Plug and receptacle drawings are generated from published dimensions or labeled estimates when specifications are unavailable. Other images are self created and from{' '}
           <a href="https://en.wikipedia.org/wiki/USB" className="text-accent hover:underline" target="_blank" rel="noopener noreferrer">
             Wikipedia&apos;s USB Page
           </a>

@@ -1,8 +1,8 @@
 import type { ConnectorDimension } from './types';
 
-const usb2 = 'https://www.usb.org/document-library/usb-20-specification';
-const typeC = 'https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019.pdf';
-const intel = 'https://www.intel.com/content/dam/doc/technical-specification/usb3-internal-connector-cable-specification.pdf';
+const usb2 = 'https://0x04.net/~mwk/doc/usb/usb_20/ecn1-usb20-miniB-revd.pdf';
+const typeC = 'https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019.pdf#page=41';
+const intel = 'https://www.intel.com/content/dam/doc/technical-specification/usb3-internal-connector-cable-specification.pdf#page=19';
 const tta = 'https://www.slideserve.com/hien/tta-activities-on-standardization-of-integrated-i';
 const magsafe = 'https://www.wandkey.com/magsafe-3-vs-magsafe-2/';
 const micro = (kind: 'plug' | 'receptacle', source: string): ConnectorDimension => ({
@@ -45,9 +45,9 @@ export const connectorDimensionOverrides: Readonly<Record<string, readonly Conne
       source: 'https://en.wikipedia.org/wiki/FastPort', note: 'Commonly reported phone-side connector size.' },
   ],
   'motorola-emu': [
-    { kind: 'receptacle', widthMm: 6.9, heightMm: 3.1, basis: 'mating-face', status: 'documented', source: usb2,
+    { kind: 'receptacle', widthMm: 6.9, heightMm: 3.1, basis: 'mating-face', status: 'documented', source: `${usb2}#page=19`,
       note: 'Standard Mini-B physical interface used by early EMU devices; later EMU implementations used Micro-B.' },
-    { kind: 'plug', widthMm: 6.8, heightMm: 3, basis: 'mating-face', status: 'documented', source: usb2,
+    { kind: 'plug', widthMm: 6.8, heightMm: 3, basis: 'mating-face', status: 'documented', source: `${usb2}#page=25`,
       note: 'Mini-B interface, with Motorola accessory identification on ID pin.' },
   ],
   'htc-extusb': [
@@ -63,7 +63,7 @@ export const connectorDimensionOverrides: Readonly<Record<string, readonly Conne
   ],
   'esatap': [
     { kind: 'receptacle', widthMm: 20.42, heightMm: 7.7, basis: 'body', status: 'documented',
-      source: 'https://manualzilla.com/doc/7142495/delock-esatap---usb-3.0',
+      source: 'https://asset.conrad.com/media10/add/160267/c1/-/gl/000772269DS01/datablad-772269-delock-65285-65285-bus-inbouw-horizontaal-esatap-usb-30-1-stuks.pdf#page=2',
       note: 'Delock USB 3.0/eSATAp combo component envelope; 5 V and 12 V versions vary.' },
   ],
   'apple-dock-30-pin': [
@@ -88,7 +88,7 @@ export const connectorDimensionOverrides: Readonly<Record<string, readonly Conne
   'magsafe-1': [
     { kind: 'plug', widthMm: 12.5, heightMm: 5, depthMm: 7.4, basis: 'body', status: 'approximate',
       source: 'https://manuals.plus/m/d967b4a61053addfeee062d6f7f8b032fe5ed33b93f9db2210a1d7fd8ed6e35b',
-      note: 'Third-party adapter tip size; original Apple port opening dimensions unavailable.' },
+      note: 'Third-party adapter tip size; original Apple receptacle opening dimensions unavailable.' },
   ],
   'magsafe-2': [
     { kind: 'plug', widthMm: 17.07, heightMm: 5.33, depthMm: 12.92, basis: 'body', status: 'approximate', source: magsafe,
@@ -104,10 +104,10 @@ export const connectorDimensionOverrides: Readonly<Record<string, readonly Conne
   ],
   'm12-usb': [
     { kind: 'receptacle', widthMm: 12, heightMm: 12, basis: 'thread', status: 'documented',
-      source: 'https://www.we-online.com/components/products/datasheet/643362100405.pdf',
+      source: 'https://www.we-online.com/components/products/datasheet/643362100405.pdf#page=1',
       note: 'M12 × 1 nominal coupling thread. Housing diameter varies; USB pin assignment is vendor-specific.' },
     { kind: 'plug', widthMm: 12, heightMm: 12, basis: 'thread', status: 'documented',
-      source: 'https://www.we-online.com/components/products/datasheet/643612120305.pdf',
+      source: 'https://www.we-online.com/components/products/datasheet/643612120305.pdf#page=1',
       note: 'M12 × 1 nominal coupling thread; not the plug body diameter.' },
   ],
 };

@@ -21,8 +21,9 @@ export interface Contact {
 /**
  * drawing — outline, tongue and contact pitch come from a dimensioned drawing.
  * partial — some documented dimensions; the rest is illustrative (see `caveat`).
+ * estimated — schematic mating geometry based on incomplete documentation.
  */
-export type Fidelity = 'drawing' | 'partial';
+export type Fidelity = 'drawing' | 'partial' | 'estimated';
 
 export interface ConnectorView {
   /** Button / heading text, e.g. "Plug", "Receptacle", "Header". */
@@ -49,6 +50,8 @@ export interface ConnectorView {
 }
 
 export interface ConnectorArt {
+  /** Surface contacts and cable sockets over exposed headers mate without shell insertion. */
+  readonly mating?: 'surface' | 'header';
   readonly plug?: ConnectorView;
   readonly receptacle?: ConnectorView;
   /** Plug shift in y when mated, where the drawings use different datums. */

@@ -10,6 +10,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { connectors, proprietaryConnectors } from '../data/connectors.ts';
 import { connectorDetails } from '../data/connectorDetails.ts';
+import { drawingSourceUrl } from '../data/connectorDrawingSources.ts';
 import { absentConnectorSides, connectorDimensionOverrides, usbMatingDepths } from '../data/connectorDimensions.ts';
 import type { ConnectorDimension } from '../data/types.ts';
 import { connectorArt } from '../lib/connector-art/index.ts';
@@ -27,10 +28,12 @@ const dimensions: Record<string, ConnectorDimension[]> = {};
 
 for (const { id, name } of [...connectors, ...proprietaryConnectors]) {
   const art = connectorArt[id];
+  if (!art) throw new Error(`Missing connector artwork: ${id}`);
   manifest[id] = [];
   dimensions[id] = [];
   for (const kind of ['receptacle', 'plug'] as const) {
-    const view = art?.[kind];
+    const view = art[kind];
+    if (!view && absentConnectorSides[id] !== kind) throw new Error(`Missing ${kind} artwork: ${id}`);
     const override = connectorDimensionOverrides[id]?.find((entry) => entry.kind === kind);
     if (override) {
       dimensions[id].push(override);
@@ -40,7 +43,7 @@ for (const { id, name } of [...connectors, ...proprietaryConnectors]) {
       dimensions[id].push({
         kind, widthMm: w, heightMm: h,
         ...(depthMm !== undefined && { depthMm }),
-        basis: view.label === 'Header' || id === 'usb-pogo-magnetic' ? 'body' : 'mating-face',
+        basis: view.label === 'Header' || art.mating === 'header' || art.mating === 'surface' || id === 'usb-pogo-magnetic' ? 'body' : 'mating-face',
         status: view.fidelity === 'drawing' ? 'documented' : 'approximate',
         source: view.source,
         ...(view.caveat && { note: view.caveat }),
@@ -64,6 +67,8 @@ for (const { id, name } of [...connectors, ...proprietaryConnectors]) {
       widthMm: w,
       heightMm: h,
       source: view.source,
+      sourceUrl: drawingSourceUrl(id, kind),
+      fidelity: view.fidelity,
       ...(view.caveat && { caveat: view.caveat }),
     });
   }

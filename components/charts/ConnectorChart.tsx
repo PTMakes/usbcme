@@ -1,11 +1,13 @@
 'use client';
 
+import DocumentationLink from '@/components/primitives/DocumentationLink';
+
 import { useState } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { connectors, proprietaryConnectors } from '@/data/connectors';
 import { connectorDetails } from '@/data/connectorDetails';
 import { connectorDimensions, connectorDrawings } from '@/data/connectorDrawings.generated';
-import type { Connector, DataProtocol, DocKind, PowerProtocol } from '@/data/types';
+import type { Connector, DataProtocol, DocKind, PowerProtocol, SpecCitation } from '@/data/types';
 import {
   maxDataSpecFor, allDataSpecsFor, allPdSpecsFor, allProprietaryDataSpecsFor, allProprietaryPdSpecsFor,
 } from '@/lib/lookups';
@@ -21,11 +23,11 @@ const MAX_SPEED_SCALE = 80; // Gbps
 const MAX_POWER_SCALE = 240; // Watts
 
 const COLUMNS = [
-  'Year', 'Connector', 'Documentation',
+  'Year', 'Connector',
   'All Data Protocols', 'Max Data Speed', 'All Power Protocols', 'Max Power Output',
 ];
-const TOGGLEABLE_COLUMNS = [2, 3, 4, 5, 6];
-const FIXED_WIDTHS = { 1: 300, 2: 210 };
+const TOGGLEABLE_COLUMNS = [2, 3, 4, 5];
+const FIXED_WIDTHS = { 1: 300 };
 
 const DOC_KINDS: Record<DocKind, string> = {
   official: 'Official',
@@ -37,35 +39,74 @@ interface RowData {
   spec: Connector;
   dataProtocol: string;
   dataSpeed: string;
+  dataCitation?: SpecCitation;
   dataSpeedGbps: number;
   pdProtocols: string;
   pdPower: string;
+  powerCitation?: SpecCitation;
   pdWatts: number;
   dataBarRatio: number;
   powerBarRatio: number;
 }
 
-/** Generated drawings first, then the original illustration. */
+/** Each connector uses its generated mating-face views. */
 function imageViews(conn: Connector): ImageView[] {
-  const views: ImageView[] = (connectorDrawings[conn.id] ?? []).map((d) => ({
+  return connectorDrawings[conn.id].map((d) => ({
     label: d.label,
     imagePath: d.path,
+    sourceUrl: d.sourceUrl,
+    sourceLabel: `Drawn from: ${d.source}`,
     details: [
-      `${d.widthMm.toFixed(2)} × ${d.heightMm.toFixed(2)} mm`,
-      `Drawn from: ${d.source}`,
+      `${d.fidelity === 'estimated' ? 'Estimated: ' : ''}${d.widthMm.toFixed(2)} × ${d.heightMm.toFixed(2)} mm`,
       ...(d.caveat ? [d.caveat] : []),
     ],
   }));
-  if (conn.imagePath) {
-    views.push({
-      label: 'Illustration',
-      imagePath: conn.imagePath,
-      author: conn.imageAuthor,
-      license: conn.imageLicense,
-      sourceUrl: conn.imageSource,
-    });
-  }
-  return views;
+}
+
+function ConnectorNotes({ connector }: { connector: Connector }) {
+  const { docs, note, deprecated } = connectorDetails[connector.id];
+
+  return (
+    <div className="space-y-3 text-sm leading-relaxed text-modal-text-secondary">
+      {deprecated && <p className="font-medium text-modal-text">Deprecated {deprecated}</p>}
+      {note && <p>{note}</p>}
+      <div className="space-y-2">
+        <h3 className="font-semibold text-modal-text">Dimensions</h3>
+        {connectorDimensions[connector.id].map((dimension) => (
+          <div key={dimension.kind}>
+            <p className="font-medium text-modal-text">
+              {dimension.kind === 'plug' ? 'Plug' : 'Receptacle'}{' '}
+              {dimension.status === 'not-applicable' ? '— not applicable' :
+                dimension.widthMm === undefined ? '— dimensions unavailable' :
+                  `${dimension.status === 'approximate' ? '≈ ' : ''}${dimension.widthMm} × ${dimension.heightMm}${dimension.depthMm !== undefined ? ` × ${dimension.depthMm}` : ''} mm (${dimension.basis})`}
+              {dimension.source.startsWith('https://') && (
+                <DocumentationLink citation={{ url: dimension.source, label: `Source for ${connector.name} ${dimension.kind} dimensions` }} className="ml-1 text-modal-link hover:underline"
+                  ariaLabel={`Source for ${connector.name} ${dimension.kind} dimensions`}>
+                  <ExternalLink size={12} className="inline align-baseline" />
+                </DocumentationLink>
+              )}
+            </p>
+            {dimension.note && dimension.status !== 'unavailable' && dimension.status !== 'not-applicable' && (
+              <p className="mt-0.5">{dimension.note}</p>
+            )}
+          </div>
+        ))}
+      </div>
+      <div className="space-y-2">
+        <h3 className="font-semibold text-modal-text">Documentation</h3>
+        {docs.map((d) => (
+          <div key={d.url}>
+            <DocumentationLink citation={d} className="text-modal-link underline break-words">
+              {d.label} <ExternalLink size={11} className="inline align-baseline" />
+            </DocumentationLink>
+            <p className="text-xs text-modal-text-muted">
+              {DOC_KINDS[d.kind]}{d.url.includes('#page=') ? ` · PDF p. ${d.url.split('#page=')[1]}` : ' · Web reference'}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 function buildRows(
@@ -94,6 +135,8 @@ function buildRows(
     return {
       spec: s,
       dataProtocol: allDataSpecs.length === 0 ? '—' : allDataSpecs.map((d) => d.protocol).join(', '),
+      dataCitation: maxData?.citation,
+      powerCitation: maxPd?.citation,
       dataSpeed: maxData?.maxDataSpeed ?? '—',
       dataSpeedGbps: speedGbps,
       pdProtocols: pdSpecs.length === 0 ? '—' : pdSpecs.map((p) => p.protocol).join(', '),
@@ -109,11 +152,10 @@ function buildRows(
     switch (sortCol) {
       case 0: cmp = compareYears(a.spec.yearCreated, b.spec.yearCreated); break;
       case 1: cmp = a.spec.name.localeCompare(b.spec.name); break;
-      case 2: cmp = connectorDetails[a.spec.id].docs[0].label.localeCompare(connectorDetails[b.spec.id].docs[0].label); break;
-      case 3: cmp = a.dataProtocol.localeCompare(b.dataProtocol); break;
-      case 4: cmp = a.dataSpeedGbps - b.dataSpeedGbps; break;
-      case 5: cmp = a.pdProtocols.localeCompare(b.pdProtocols); break;
-      case 6: cmp = a.pdWatts - b.pdWatts; break;
+      case 2: cmp = a.dataProtocol.localeCompare(b.dataProtocol); break;
+      case 3: cmp = a.dataSpeedGbps - b.dataSpeedGbps; break;
+      case 4: cmp = a.pdProtocols.localeCompare(b.pdProtocols); break;
+      case 5: cmp = a.pdWatts - b.pdWatts; break;
     }
     return ascending ? cmp : -cmp;
   });
@@ -133,13 +175,12 @@ interface ConnectorRowProps {
 
 function ConnectorRow({ data, hiddenColumns, onImageClick }: ConnectorRowProps) {
   const { spec } = data;
-  const { docs, note, deprecated } = connectorDetails[spec.id];
   const views = imageViews(spec);
 
   const colContent: [number, React.ReactNode][] = [
     [0, <div key={0} className="w-[60px] shrink-0 text-data text-subtitle">{spec.yearCreated}</div>],
     [1, (
-      <div key={1} className="shrink-0 flex items-start gap-2.5" style={{ width: FIXED_WIDTHS[1] }}>
+      <div key={1} className="shrink-0 flex items-center gap-2.5" style={{ width: FIXED_WIDTHS[1] }}>
         {views.length > 0 && (
           <button
             onClick={() => onImageClick(spec)}
@@ -149,51 +190,18 @@ function ConnectorRow({ data, hiddenColumns, onImageClick }: ConnectorRowProps) 
             <img src={views[0].imagePath} alt="" className="w-full h-full object-contain" />
           </button>
         )}
-        <div className="min-w-0">
-          <div className="text-sm font-semibold text-main">{spec.name}</div>
-          {deprecated && <div className="text-xs text-subtitle mt-0.5">Deprecated {deprecated}</div>}
-          {note && <div className="text-xs text-subtitle mt-0.5">{note}</div>}
-          {connectorDimensions[spec.id].map((dimension) => (
-            <div key={dimension.kind} className="text-xs text-subtitle mt-1">
-              {dimension.kind === 'plug' ? 'Plug' : 'Port'}{' '}
-              {dimension.status === 'not-applicable' ? '— not applicable' :
-                dimension.widthMm === undefined ? '— dimensions unavailable' :
-                  `${dimension.status === 'approximate' ? '≈ ' : ''}${dimension.widthMm} × ${dimension.heightMm}${dimension.depthMm !== undefined ? ` × ${dimension.depthMm}` : ''} mm (${dimension.basis})`}
-              {dimension.source.startsWith('https://') && (
-                <a href={dimension.source} target="_blank" rel="noopener noreferrer" className="ml-1 text-accent hover:underline"
-                  aria-label={`Source for ${spec.name} ${dimension.kind} dimensions`}>
-                  <ExternalLink size={10} className="inline" />
-                </a>
-              )}
-              {dimension.note && dimension.status !== 'unavailable' && dimension.status !== 'not-applicable' && (
-                <div>{dimension.note}</div>
-              )}
-            </div>
-          ))}
-        </div>
+        <div className="min-w-0 text-sm font-semibold text-main">{spec.name}</div>
       </div>
     )],
-    [2, (
-      <div key={2} className="shrink-0 space-y-1.5" style={{ width: FIXED_WIDTHS[2] }}>
-        {docs.map((d) => (
-          <div key={d.url}>
-            <a href={d.url} target="_blank" rel="noopener noreferrer" className="text-sm text-accent hover:underline">
-              {d.label} <ExternalLink size={11} className="inline align-baseline" />
-            </a>
-            <div className="text-xs text-subtitle">{DOC_KINDS[d.kind]}</div>
-          </div>
-        ))}
-      </div>
-    )],
-    [3, <div key={3} className="flex-1 min-w-0 text-data text-soft whitespace-pre-line">{data.dataProtocol}</div>],
-    [4, (
-      <div key={4} className="flex-1 min-w-0">
-        <div className="text-data text-soft">{data.dataSpeed}</div>
+    [2, <div key={2} className="flex-1 min-w-0 text-data text-soft whitespace-pre-line">{data.dataProtocol}</div>],
+    [3, (
+      <div key={3} className="flex-1 min-w-0">
+        <div className="text-data text-soft"><DocumentationLink citation={data.dataCitation}>{data.dataSpeed}</DocumentationLink></div>
         <div className="mt-1.5"><MiniBar ratio={data.dataBarRatio} /></div>
       </div>
     )],
-    [5, <div key={5} className="flex-1 min-w-0 text-data text-soft">{data.pdProtocols}</div>],
-    [6, <div key={6} className="flex-1 min-w-0 text-data text-soft">{data.pdPower}</div>],
+    [4, <div key={4} className="flex-1 min-w-0 text-data text-soft">{data.pdProtocols}</div>],
+    [5, <div key={5} className="flex-1 min-w-0 text-data text-soft"><DocumentationLink citation={data.powerCitation}>{data.pdPower}</DocumentationLink></div>],
   ];
 
   return (
@@ -240,7 +248,7 @@ function SubTable({
 export default function ConnectorChart() {
   const { sort, onSort } = useSortableTable(0, false);
   const { sort: propSort, onSort: onPropSort } = useSortableTable(0, true);
-  const [hiddenColumns, setHiddenColumns] = useState<Set<number>>(new Set([3, 5]));
+  const [hiddenColumns, setHiddenColumns] = useState<Set<number>>(new Set([2, 4]));
   const [modal, setModal] = useState<Connector | null>(null);
 
   function toggleColumn(col: number) {
@@ -256,7 +264,7 @@ export default function ConnectorChart() {
 
   return (
     <div className="overflow-x-auto">
-      <div className="min-w-[960px]">
+      <div className="min-w-[760px]">
         <HeaderRow
           columns={COLUMNS}
           sortColumn={sort.column}
@@ -291,7 +299,12 @@ export default function ConnectorChart() {
       </div>
 
       {modal && (
-        <ImagePreviewModal name={modal.name} views={imageViews(modal)} onClose={() => setModal(null)} />
+        <ImagePreviewModal
+          name={modal.name}
+          views={imageViews(modal)}
+          notes={<ConnectorNotes connector={modal} />}
+          onClose={() => setModal(null)}
+        />
       )}
     </div>
   );

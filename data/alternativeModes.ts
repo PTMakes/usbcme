@@ -1,6 +1,8 @@
+import { cite, dpSpeed, gpmi, thunderbolt, typeCAccessory } from './specCitations';
 import type { AlternativeMode } from './types';
 
 export const dpAltMode1_2 = {
+  citation: dpSpeed,
   name: 'DisplayPort 1.2 Alt Mode',
   organization: 'VESA',
   year: '2014',
@@ -10,6 +12,7 @@ export const dpAltMode1_2 = {
 } as const satisfies AlternativeMode;
 
 export const debugAccessoryAltMode = {
+  citation: typeCAccessory,
   name: 'Debug Accessory Mode',
   organization: 'USB-IF',
   year: '2014',
@@ -19,6 +22,7 @@ export const debugAccessoryAltMode = {
 } as const satisfies AlternativeMode;
 
 export const thunderbolt3AltMode = {
+  citation: thunderbolt,
   name: 'Thunderbolt 3',
   organization: 'Intel',
   year: '2015',
@@ -28,6 +32,7 @@ export const thunderbolt3AltMode = {
 } as const satisfies AlternativeMode;
 
 export const audioAdapterAltMode = {
+  citation: typeCAccessory,
   name: 'Audio Adapter Accessory',
   organization: 'USB-IF',
   year: '2014',
@@ -37,6 +42,7 @@ export const audioAdapterAltMode = {
 } as const satisfies AlternativeMode;
 
 export const hdmiAltMode = {
+  citation: cite('HDMI 1.4b specification', 'https://www.hdmi.org/spec/hdmi1_4b'),
   name: 'HDMI Alt Mode',
   organization: 'HDMI Licensing',
   year: '2016',
@@ -46,6 +52,7 @@ export const hdmiAltMode = {
 } as const satisfies AlternativeMode;
 
 export const mhlAltMode = {
+  citation: cite('MHL — superMHL white paper', 'https://www.mhltech.org/docs/superMHL_WhitePaper.pdf#page=4'),
   name: 'MHL Alt Mode',
   organization: 'MHL Consortium',
   year: '2014',
@@ -55,6 +62,7 @@ export const mhlAltMode = {
 } as const satisfies AlternativeMode;
 
 export const dpAltMode1_4 = {
+  citation: dpSpeed,
   name: 'DisplayPort 1.4 Alt Mode',
   organization: 'VESA',
   year: '2018',
@@ -64,6 +72,7 @@ export const dpAltMode1_4 = {
 } as const satisfies AlternativeMode;
 
 export const virtualLinkAltMode = {
+  citation: dpSpeed,
   name: 'VirtualLink',
   organization: 'NVIDIA / Valve / Oculus / AMD / Microsoft',
   year: '2018',
@@ -73,6 +82,7 @@ export const virtualLinkAltMode = {
 } as const satisfies AlternativeMode;
 
 export const dpAltMode2_0 = {
+  citation: dpSpeed,
   name: 'DisplayPort 2.0 Alt Mode',
   organization: 'VESA',
   year: '2020',
@@ -82,15 +92,17 @@ export const dpAltMode2_0 = {
 } as const satisfies AlternativeMode;
 
 export const thunderbolt4AltMode = {
+  citation: thunderbolt,
   name: 'Thunderbolt 4',
   organization: 'Intel',
   year: '2020',
   maxSpeed: '40 Gbps',
   differencesFromStandard:
-    'Mandates full 40 Gbps on all ports, PCIe tunneling at 32 Gbps, dual 4K display support, hub support, wake-from-sleep, and Intel VT-d DMA protection. Fully USB4 compliant — all TB4 ports are USB4 ports.',
+    'Mandates full 40 Gbps on all receptacles, PCIe tunneling at 32 Gbps, dual 4K display support, hub support, wake-from-sleep, and Intel VT-d DMA protection. Fully USB4 compliant — all TB4 receptacles are USB4 receptacles.',
 } as const satisfies AlternativeMode;
 
 export const dpAltMode2_1 = {
+  citation: dpSpeed,
   name: 'DisplayPort 2.1 Alt Mode',
   organization: 'VESA',
   year: '2022',
@@ -100,6 +112,7 @@ export const dpAltMode2_1 = {
 } as const satisfies AlternativeMode;
 
 export const thunderbolt5AltMode = {
+  citation: thunderbolt,
   name: 'Thunderbolt 5',
   organization: 'Intel',
   year: '2023',
@@ -109,6 +122,7 @@ export const thunderbolt5AltMode = {
 } as const satisfies AlternativeMode;
 
 export const gpmiAltMode = {
+  citation: gpmi,
   name: 'GPMI Type-C',
   organization: 'Shenzhen 8K UHD Video Industry Cooperation Alliance (SUCA)',
   year: '2025',

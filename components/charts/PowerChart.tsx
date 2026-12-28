@@ -1,5 +1,7 @@
 'use client';
 
+import DocumentationLink from '@/components/primitives/DocumentationLink';
+
 import { useState } from 'react';
 import { powerProtocols, proprietaryPowerProtocols } from '@/data/powerProtocols';
 import type { PowerProtocol } from '@/data/types';
@@ -78,10 +80,10 @@ export default function PowerChart() {
               <ChartDataRow
                 year={s.year}
                 name={s.protocol}
-                valueText={formatProtocolWatts(s)}
+                valueText={<DocumentationLink citation={s.citation}>{formatProtocolWatts(s)}</DocumentationLink>}
                 barRatio={watts / MAX_POWER}
-                extraText={s.voltages}
-                col4={<span className="text-data text-subtitle">{s.maxAmperage}</span>}
+                extraText={<DocumentationLink citation={s.citation}>{s.voltages}</DocumentationLink>}
+                col4={<span className="text-data text-subtitle"><DocumentationLink citation={s.citation}>{s.maxAmperage}</DocumentationLink></span>}
                 col5={hiddenColumns.has(5) ? undefined : (
                   <span className="text-data text-subtitle">
                     {s.compatibleConnectors.length === 0
@@ -115,9 +117,9 @@ export default function PowerChart() {
                   year={s.year}
                   name={s.protocol}
                   subtitle={s.vendor}
-                  valueText={formatProtocolWatts(s)}
+                  valueText={<DocumentationLink citation={s.citation}>{formatProtocolWatts(s)}</DocumentationLink>}
                   barRatio={watts / MAX_POWER}
-                  extraText={s.voltages}
+                  extraText={<DocumentationLink citation={s.citation}>{s.voltages}</DocumentationLink>}
                   nameColWidth={220}
                 />
                 {i < sortedProp.length - 1 && <Divider />}
